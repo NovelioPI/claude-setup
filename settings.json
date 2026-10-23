@@ -96,7 +96,7 @@
       }
     }
   },
-  "outputStyle": "plain-style",
+  "outputStyle": "no-slop",
   "effortLevel": "medium",
   "modelSettings": {
     "claude-sonnet-5": {

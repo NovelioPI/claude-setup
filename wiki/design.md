@@ -26,9 +26,9 @@ Most of this works in pieces. Copy one file and ignore the rest. MIT licensed, s
 |---|---|---|
 | `rules/plain-words.md` | yes | nothing |
 | `rules/code-quality.md` and its language guides | yes | nothing |
-| `output-styles/plain-style.md` | yes | one key in `settings.json` |
+| `output-styles/no-slop.md` | yes | one key in `settings.json` |
 | `hooks/block-dangerous-git.sh` | yes | `jq` |
 
 ## Not for you if
 
-- You want a short config. About 1,600 words load on every turn. The code and doc rules add 1,900 more when Claude touches those files, and a language guide adds 700 to 1,000.
+- You want a short config. About 2,000 words load on every turn, counting the output style. The code and doc rules add 1,900 more when Claude touches those files, and a language guide adds 700 to 1,000.

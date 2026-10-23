@@ -17,7 +17,8 @@ What each file in this repo does, how it loads, and which skills are tracked.
 | `guides/code-quality-python.md` | Python form of those rules |
 | `guides/code-quality-typescript.md` | TypeScript and JavaScript form |
 | `guides/code-quality-dart.md` | Dart form, with Flutter rules |
-| `output-styles/plain-style.md` | Active chat output style: answer first, tables only to compare, simple English |
+| `output-styles/no-slop.md` | Active chat output style: answer first, give judgment not a survey, leave room to reply; based on noslopgrenade.com |
+| `output-styles/plain-style.md` | Earlier output style, not active: answer first, tables only to compare, simple English |
 | `hooks/block-dangerous-git.sh` | `PreToolUse` guard: blocks unrecoverable git commands |
 | `hooks/post-edit.sh` | `PostToolUse` step: formats the edited file and applies lint autofixes; never blocks |
 | `hooks/protect-signal.sh` | `PreToolUse` guard: blocks edits to files in a project's `.claude/protected-paths`, or to test files by name when no list exists |
@@ -47,7 +48,7 @@ What each file in this repo does, how it loads, and which skills are tracked.
 
 Claude Code auto-loads every file under `rules/` with no import line needed. `plain-words.md`, `commit-style.md`, `verification.md`, and `project-tiers.md` load in every session. `code-quality.md` and `doc-style.md` have `paths:` frontmatter, so each loads only when Claude reads or edits a matching code or Markdown file. A Bash heredoc write does not trigger them. `guides/` is never auto-loaded: a pointer in `rules/code-quality.md` sends the agent there on its first edit in that language.
 
-An output style file does nothing on its own. `settings.json` activates one with `"outputStyle": "plain-style"`.
+An output style file does nothing on its own. `settings.json` activates one with `"outputStyle": "no-slop"`.
 
 ## Skills
 
