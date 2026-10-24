@@ -32,6 +32,8 @@ When the issue and a file disagree, the file wins: set the issue to match it. If
 
 If the project `CLAUDE.md` has no `Board:` line, list the boards with `gh project list --owner <owner>`, ask the user which one to use, then write the line under Commands. If the board's Status field lacks Planning, Ready, Building, Verifying, or Done, name the missing ones and ask the user to add them in the board settings. Do not edit the field yourself: another agent may share the board.
 
+When the board has an Agent field, set it to Claude when the issue goes to Building. Leave an item another agent owns alone.
+
 If the project has no `CLAUDE.md`, follow the project CLAUDE.md rule in the global `CLAUDE.md` before step 1.
 
 ## Split first
