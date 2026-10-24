@@ -13,8 +13,8 @@ My global Claude Code config at `~/.claude/`.
 | Status line | Model, effort, cache countdown, context and usage bars; a `/compact` hint at 30% context or more, or at 15% or more once the cache expires |
 | `cc` alias | `cc` starts `claude --dangerously-skip-permissions`; deny rules and blocking hooks still apply |
 | `feature` | Turns an idea into intent, spec, and plan files; you approve and it commits each one, then it builds and verifies |
-| Project tiers | A `Tier: small` or `Tier: large` line in the project `CLAUDE.md`; `rules/project-tiers.md` says what each uses. `small` writes intent and plan out of git; `large` runs the full `feature` skill with Linear |
-| Linear | Off by default; on in each `large` project. The `feature` skill sets each issue's status through the Linear MCP |
+| Project tiers | A `Tier: small` or `Tier: large` line in the project `CLAUDE.md`; `rules/project-tiers.md` says what each uses. `small` writes intent and plan out of git; `large` runs the full `feature` skill with a GitHub Project board |
+| Board | One GitHub Project per `large` repo, named on its `Board:` line. The `feature` skill sets each issue's status with `gh` |
 | `attribution` | `/attribution on` or `off` turns the Claude co-author trailer on or off |
 | Verification | `verify-this` gives VERIFIED, NOT VERIFIED, or INCONCLUSIVE from a fresh subagent; `control-ui` and `control-cli` drive the app |
 | Project verifier | `/create-verification-skill` writes a `verify-<app>` skill for each project |
@@ -38,7 +38,7 @@ This repo **is** `~/.claude`. Clone it into place; do not copy files out of it.
    ```
 4. Fix anything it reports as a blocker, then run it again.
 5. Restart Claude Code.
-6. In Linear, give your team the statuses Backlog, Planning, Ready, Building, Verifying, Done, and Canceled, and make one project per repo. Add a saved view of issues in Verifying, your review queue. In Settings → Team → Workflows & automations, set auto-archive to the shortest period, to help keep the Free plan under its 250-issue cap.
+6. For each `large` repo, make a GitHub Project whose Status field has Planning, Ready, Building, Verifying, and Done. Add a view filtered to Verifying, your review queue.
 
 ## Workflow
 

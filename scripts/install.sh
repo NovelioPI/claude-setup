@@ -36,6 +36,10 @@ done
 for t in gh rg; do
   have "$t" && say "$t" "present" || say "$t" "absent (optional)"
 done
+# Reason: the feature skill moves cards on a GitHub Project board, which needs this scope.
+if have gh && ! gh auth status 2>&1 | grep -q "'project'"; then
+  block "gh" "gh auth refresh -s project"
+fi
 
 NODE_MIN_MAJOR=20
 node_major=$(node -v 2>/dev/null | sed 's/^v//; s/\..*//')
@@ -76,8 +80,7 @@ npm_server typescript-language-server typescript-language-server typescript
 
 echo
 echo "Plugins"
-PLUGINS="typescript-lsp@claude-plugins-official context7@anthropic-plugin-directory
-  linear@claude-plugins-official"
+PLUGINS="typescript-lsp@claude-plugins-official context7@anthropic-plugin-directory"
 if have claude; then
   # Reason: a new machine has no official marketplace until the first interactive session.
   claude plugin marketplace add anthropics/claude-plugins-official >/dev/null 2>&1
@@ -85,9 +88,6 @@ if have claude; then
     claude plugin install "$plugin" >/dev/null 2>&1 && say "plugin" "$plugin" ||
       block "plugin" "claude plugin install $plugin"
   done
-  # Reason: install turns a plugin on for every project, but Linear belongs only to large-tier projects.
-  claude plugin disable -s user linear@claude-plugins-official >/dev/null 2>&1
-  say "linear" "off by default; a large-tier project turns it on, then run /mcp and sign in"
 else
   say "plugins" "claude CLI not found; plugins are not installed"
 fi

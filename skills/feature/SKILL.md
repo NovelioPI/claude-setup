@@ -7,11 +7,11 @@ description: Turn an idea into docs/features/<slug>/ with intent.md, spec.md, an
 
 Each feature lives in `docs/features/<slug>/` in the project. Fill the templates in `templates/` and follow `rules/doc-style.md`.
 
-In a `small` tier project, `rules/project-tiers.md` overrides this skill: run Intent and Plan only, with no Linear issue and no commit of these files.
+In a `small` tier project, `rules/project-tiers.md` overrides this skill: run Intent and Plan only, with no issue and no commit of these files.
 
-| Step | Writes | Then | Linear status |
+| Step | Writes | Then | Board status |
 |---|---|---|---|
-| 1 Intent | `intent.md` | Stop. The user accepts it. Commit it | Create the issue: Planning |
+| 1 Intent | `intent.md` | Stop. The user accepts it. Commit it | Create the issue, add it: Planning |
 | 2 Spec | `spec.md` | Stop. The user accepts it. Commit it | Planning |
 | 3 Plan | `plan.md` | Stop. The user accepts it. Commit it | Ready |
 | 4 Build | code and tests | Verify, then set the plan to `done` and commit | Building, Verifying, Done |
@@ -20,11 +20,17 @@ Each file has a `Status:` line: `draft`, `accepted`, or `done`. Change it only a
 
 If `docs/features/<slug>/` already exists, read it and resume at the first file that is not `accepted`.
 
-## Linear
+## Board
 
-The Linear issue holds the status and a link. The files hold the content. Set the status with the Linear MCP `save_issue` in the same step that changes a `Status:` line. When the issue and a file disagree, the file wins: set the issue to match it. If a Linear call fails, report it and go on; never let a tracker error block the feature.
+The GitHub issue holds the status and a link. The files hold the content. The board is the GitHub Project on the `Board: <owner>/<number>` line in the project `CLAUDE.md`. Set the status in the same step that changes a `Status:` line:
 
-The issue lives in the Linear project for this repo. If no project matches the repo, ask the user which one to use, then write its name in the project `CLAUDE.md` under Commands.
+```bash
+gh project item-edit <number> --owner <owner> --url <issue-url> --field Status --value <status>
+```
+
+When the issue and a file disagree, the file wins: set the issue to match it. If a `gh` call fails, report it and go on; never let a tracker error block the feature.
+
+If the project `CLAUDE.md` has no `Board:` line, list the boards with `gh project list --owner <owner>`, ask the user which one to use, then write the line under Commands. If the board's Status field lacks Planning, Ready, Building, Verifying, or Done, name the missing ones and ask the user to add them in the board settings. Do not edit the field yourself: another agent may share the board.
 
 If the project has no `CLAUDE.md`, follow the project CLAUDE.md rule in the global `CLAUDE.md` before step 1.
 
@@ -70,8 +76,8 @@ Write the decisions that block the work in Open questions, as the table in the t
 Scan the file for `TBD`, an empty cell, and two rows that contradict each other. Fix them inline. Close Open questions with AskUserQuestion, up to four rows each round, in table order. Record each answer in its row. A question the user wants to leave open stays, marked `carried`.
 
 Ask the user to accept the intent. On acceptance:
-1. Create the issue with `save_issue`: the intent title, status Planning, the repo's project, and a description that links `docs/features/<slug>/` on the repo's default branch.
-2. Write the issue ID in the `Issue:` line, set `Status: accepted`, and commit: `docs: Add intent for <slug>`.
+1. Create the issue with `gh issue create`: the intent title, and a body that links `docs/features/<slug>/` on the repo's default branch. Add it with `gh project item-add <number> --owner <owner> --url <issue-url>`, then set it to Planning.
+2. Write the issue URL in the `Issue:` line, set `Status: accepted`, and commit: `docs: Add intent for <slug>`.
 
 ## 2 Spec
 
@@ -104,4 +110,4 @@ The plan is done when someone who never saw this conversation could build the ch
 
 Set the issue to Building, then follow Order of work. When the build departs from the plan, update `plan.md` in the same commit as the code that departs, and say so in the commit body.
 
-When all work is done, set the issue to Verifying and run the Independent check in `rules/verification.md` against every claim in Proof, with `Run: feature` and the issue ID. On any `NOT VERIFIED` or `INCONCLUSIVE`, set it back to Building and fix. When every claim is `VERIFIED`, set the plan to `Status: done`, commit it with the last change with a `Fixes <ID>` trailer, and set the issue to Done. Post the verifier's verdicts as a comment on the issue with `save_comment`.
+When all work is done, set the issue to Verifying and run the Independent check in `rules/verification.md` against every claim in Proof, with `Run: feature`. On any `NOT VERIFIED` or `INCONCLUSIVE`, set it back to Building and fix. When every claim is `VERIFIED`, set the plan to `Status: done`, commit it with the last change with a `Closes #<n>` trailer, and set the issue to Done. Post the verifier's verdicts and evidence paths as a comment on the issue with `gh issue comment`.

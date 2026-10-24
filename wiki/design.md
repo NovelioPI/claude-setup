@@ -6,7 +6,7 @@ Why this setup looks the way it does, and whether it fits you.
 
 An agent writes code faster than I can read it. So I stopped reading every line, and check evidence instead.
 
-The work went into three things. A method that fixes what to build before any code: intent, spec, and plan. Rules that make what it writes readable on the first pass. A verifier in a fresh context that proves each claim and puts its screenshots on the Linear issue.
+The work went into three things. A method that fixes what to build before any code: intent, spec, and plan. Rules that make what it writes readable on the first pass. A verifier in a fresh context that proves each claim and lists its evidence on the GitHub issue.
 
 Everything here follows from that. If you disagree with the premise, most of these files will look like too much process.
 

@@ -1,7 +1,7 @@
 # Intent: <title>
 
 Author: <name>. Status: draft
-Issue: <Linear ID, added on acceptance>
+Issue: <GitHub issue URL, added on acceptance>
 
 ## Problem
 
