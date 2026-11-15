@@ -53,6 +53,8 @@ format_file() {
       if has_config ruff.toml .ruff.toml || grep -q '^\[tool\.ruff' pyproject.toml 2>/dev/null; then
         uvx ruff format --quiet "$1"
       fi
+      # Reason: blanken exits 1 when it adds blank lines, which is a fix and not a failure.
+      uvx blanken "$1" >/dev/null 2>&1 || true
       ;;
     *.ts|*.tsx|*.js|*.jsx|*.mjs|*.cjs)
       # Reason: with Biome, lint runs `biome check --write`, which also formats.
