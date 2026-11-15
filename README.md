@@ -9,7 +9,7 @@ My global Claude Code config at `~/.claude/`.
 | Code and doc rules | Readable code, few comments, plain words, short commit messages |
 | Quality hooks | Format after each edit; lint and limits before a commit; type checks and tests before a turn ends |
 | Guards | Block unrecoverable git commands and edits to protected test files |
-| Plain chat style | Answer first, tables over prose, short sentences |
+| No-slop chat style | Answer first with the reason that decides it, then stop; full answers when asked |
 | Status line | Model, effort, cache countdown, context and usage bars; a `/compact` hint at 30% context or more, or at 15% or more once the cache expires |
 | `cc` alias | `cc` starts `claude --dangerously-skip-permissions`; deny rules and blocking hooks still apply |
 | `feature` | Turns an idea into intent, spec, and plan files; you approve and it commits each one, then it builds and verifies |
