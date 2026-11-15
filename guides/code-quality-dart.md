@@ -8,10 +8,11 @@ Base: Comments and docstrings.
 
 Write `///` for a reader of the API. Write `//` for a note about the implementation. Write one line only when the signature does not say what it does. Start a doc comment with one sentence on one line. Name an in-scope identifier in square brackets: `[parseHeader]`.
 
-Write a comment with a label:
+Write a comment as one plain sentence. Use `Risk:` only for a warning. Start a suppression comment with `Reason:`:
 
-    // Reason: the server sends 200 with an error body.
+    // The server sends 200 with an error body.
     // Risk: if the widget unmounts first, then this context is dead.
+    // ignore: avoid_print  Reason: this tool has no logger.
 
 ### Types
 

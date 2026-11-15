@@ -6,10 +6,11 @@ The Python form of the rules in `rules/code-quality.md`. Each section names its 
 
 Base: Comments and docstrings.
 
-Write a comment with `#` and a label:
+Write a comment with `#` as one plain sentence. Use `Risk:` only for a warning. Start a suppression comment with `Reason:`:
 
-    # Reason: the API returns 200 with an error body.
+    # The API returns 200 with an error body.
     # Risk: if the lock is held, then this call blocks the loop.
+    import legacy  # noqa: F401  Reason: the import registers a plugin.
 
 Write a docstring with `"""`, on one line, for a public function only. Cap a docstring at 12 words, on one physical line.
 

@@ -13,10 +13,7 @@ Before your first edit to a file in a language below, read that language's guide
 
 Default: write no comment and no docstring. Add one only when the user asks for it, or when a hidden constraint, a subtle invariant, or a workaround would make a reader change the code wrongly without it. Do not write a docstring for a private or internal function. Write one line only for a public function docstring, and only when the signature does not already say what it does. Do not write a comment that restates the code. Write a comment only for a non-obvious reason behind a choice. Push a multi-sentence explanation into a doc file, not a docstring or a comment block. Write a doc file only when asked.
 
-Cap a comment at 20 words and at 2 lines. Write a comment with one of two labels, because this section allows only two cases:
-
-    Reason: <cause> causes <effect>.
-    Risk: if <condition>, then <consequence>.
+Cap a comment at 20 words and at 2 lines. Write one plain sentence that gives the reason. Do not start it with a label. Start a warning to the next editor with `Risk:` when it helps: `Risk: if <condition>, then <consequence>.` A comment on a lint or type suppression starts with `Reason:`, because `hooks/stop-gate.sh` blocks a suppression without it.
 
 Use simple English. See @rules/plain-words.md for the word tables. Do not use a figure of speech.
 
