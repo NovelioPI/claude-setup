@@ -16,7 +16,7 @@
       "Bash(git clean *-*f*)"
     ]
   },
-  "model": "opus",
+  "model": "sonnet",
   "hooks": {
     "PreToolUse": [
       {
