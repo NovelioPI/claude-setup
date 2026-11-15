@@ -16,6 +16,7 @@ My global Claude Code config at `~/.claude/`.
 | Project tiers | A `Tier: small` or `Tier: large` line in the project `CLAUDE.md`; `rules/project-tiers.md` says what each uses. `small` writes intent and plan out of git; `large` runs the full `feature` skill with a GitHub Project board |
 | Board | One GitHub Project per `large` repo, named on its `Board:` line. The `feature` skill sets each issue's status with `gh` |
 | `attribution` | `/attribution on` or `off` turns the Claude co-author trailer on or off |
+| `memory-dashboard` | `/memory-dashboard` opens a local page to read, edit, and delete memories from every project; it stops when you close the tab |
 | Verification | `verify-this` gives VERIFIED, NOT VERIFIED, or INCONCLUSIVE from a fresh subagent; `control-ui` and `control-cli` drive the app |
 | Project verifier | `/create-verification-skill` writes a `verify-<app>` skill for each project |
 | `deslop` | Removes AI code slop from the branch diff |

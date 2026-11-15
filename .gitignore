@@ -46,6 +46,8 @@ skills/*
 !skills/tdd/**
 !skills/attribution/
 !skills/attribution/**
+!skills/memory-dashboard/
+!skills/memory-dashboard/**
 !skills/verify-this/
 !skills/verify-this/**
 !skills/control-ui/

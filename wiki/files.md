@@ -29,6 +29,7 @@ What each file in this repo does, how it loads, and which skills are tracked.
 | `hooks/notify.sh` | Notification hook: Linux notification, Windows toast, or a bell |
 | `skills/feature/` | `feature`: writes `docs/features/<slug>/` intent, spec, and plan from templates; stops for approval and commits after each file; then builds and verifies |
 | `skills/attribution/SKILL.md` | `/attribution on` or `off`: sets `attribution` in `settings.json` |
+| `skills/memory-dashboard/` | `/memory-dashboard`: a local page to read, edit, and delete auto-memory files from every project; stops when the tab closes, or on `/memory-dashboard stop` |
 | `skills/verify-this/`, `skills/control-ui/`, `skills/control-cli/`, `skills/deslop/` | Claim verdicts, browser and terminal drivers, code cleanup; copied from `cursor/plugins` `cursor-team-kit` (MIT) |
 | `skills/create-verification-skill/`, `skills/maintain-verification-skill/` | Generate and audit a project `verify-<app>` skill; copied from `cursor/plugins` `pstack` (MIT), paths changed to `.claude/` |
 | `skills/tdd/` | `tdd`: red-green loop at agreed seams, only on `/tdd`; copied from `mattpocock/skills` commit `3f59913` (MIT) |
@@ -40,6 +41,7 @@ What each file in this repo does, how it loads, and which skills are tracked.
 | `scripts/install.sh` | Set up a new device; safe to re-run |
 | `scripts/test-explorer-readonly.sh` | Regression test for `hooks/explorer-readonly.sh`: pipes inside quotes, and commands it must block |
 | `scripts/test-quality-scope.sh` | Regression test for the gates' file scope: ignored paths, the protected ignore list, and Python checks with no Python config |
+| `scripts/test-memory-dashboard.sh` | Regression test for the memory dashboard server: token and host checks, path safety, stale saves, index cleanup, reuse, and idle stop |
 | `scripts/probe-context-floor.sh` | Check that `rules/` stayed small and the guide pointer fires |
 | `wiki/` | These detail pages; `README.md` links to each one |
 | `LICENSE` | MIT |
@@ -52,7 +54,7 @@ An output style file does nothing on its own. `settings.json` activates one with
 
 ## Skills
 
-This repo tracks the skills written here, `feature` and `attribution`, and MIT-licensed copies: `tdd`, `verify-this`, `control-ui`, `control-cli`, `deslop`, `create-verification-skill`, and `maintain-verification-skill`. Each copy keeps its LICENSE. Other skills are other people's work, so they are not redistributed.
+This repo tracks the skills written here, `feature`, `attribution`, and `memory-dashboard`, and MIT-licensed copies: `tdd`, `verify-this`, `control-ui`, `control-cli`, `deslop`, `create-verification-skill`, and `maintain-verification-skill`. Each copy keeps its LICENSE. Other skills are other people's work, so they are not redistributed.
 
 | Skill | Source |
 |---|---|

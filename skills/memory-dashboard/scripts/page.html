@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Memory dashboard</title>
+<style>
+  :root {
+    --bg: #fafaf9; --panel: #ffffff; --text: #1c1917; --muted: #78716c;
+    --line: #e7e5e4; --accent: #2563eb; --danger: #dc2626; --selected: #eff6ff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1917; --panel: #292524; --text: #f5f5f4; --muted: #a8a29e;
+      --line: #44403c; --accent: #60a5fa; --danger: #f87171; --selected: #1e3a5f;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.5 system-ui, sans-serif; }
+  header { display: flex; align-items: center; gap: 12px; padding: 10px 16px; border-bottom: 1px solid var(--line); }
+  header h1 { font-size: 16px; margin: 0; flex: 1; }
+  main { display: grid; grid-template-columns: minmax(220px, 320px) 1fr; height: calc(100vh - 53px); }
+  nav { overflow: auto; border-right: 1px solid var(--line); padding: 8px 0; }
+  nav h2 { font-size: 12px; color: var(--muted); margin: 12px 16px 4px; word-break: break-all; font-weight: 600; }
+  nav button { display: block; width: 100%; text-align: left; border: 0; background: none; color: var(--text);
+               padding: 4px 16px 4px 24px; font: inherit; cursor: pointer; }
+  nav button:hover { background: var(--line); }
+  nav button[aria-current="true"] { background: var(--selected); }
+  section { display: flex; flex-direction: column; padding: 12px 16px; gap: 8px; min-width: 0; }
+  #path { color: var(--muted); word-break: break-all; }
+  textarea { flex: 1; width: 100%; resize: none; padding: 10px; border: 1px solid var(--line); border-radius: 6px;
+             background: var(--panel); color: var(--text); font: 13px/1.5 ui-monospace, monospace; }
+  .actions { display: flex; gap: 8px; align-items: center; }
+  .actions span { flex: 1; color: var(--muted); }
+  button.action { border: 1px solid var(--line); border-radius: 6px; padding: 5px 12px; font: inherit;
+                  background: var(--panel); color: var(--text); cursor: pointer; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button.danger { color: var(--danger); }
+  button:disabled { opacity: .5; cursor: default; }
+  #header { display: none; grid-template-columns: max-content 1fr; gap: 2px 16px; margin: 0; padding: 10px;
+            border: 1px solid var(--line); border-radius: 6px; background: var(--bg); }
+  #header dt { color: var(--muted); font: 12px/1.6 ui-monospace, monospace; }
+  #header dd { margin: 0; word-break: break-word; }
+  #banner { display: none; padding: 8px 16px; background: var(--danger); color: #fff; }
+  .empty { color: var(--muted); padding: 16px; }
+  @media (max-width: 700px) {
+    main { grid-template-columns: 1fr; height: auto; }
+    nav { border-right: 0; border-bottom: 1px solid var(--line); max-height: 40vh; }
+    textarea { min-height: 50vh; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Memory dashboard</h1>
+  <button class="action" id="refresh">Refresh</button>
+  <button class="action danger" id="stop">Stop server</button>
+</header>
+<div id="banner"></div>
+<main>
+  <nav id="list"><p class="empty">Loading…</p></nav>
+  <section>
+    <div id="path">Choose a memory on the left.</div>
+    <dl id="header" aria-label="Header, read-only"></dl>
+    <textarea id="text" spellcheck="false" disabled></textarea>
+    <div class="actions">
+      <span id="status"></span>
+      <button class="action danger" id="delete" disabled>Delete</button>
+      <button class="action primary" id="save" disabled>Save</button>
+    </div>
+  </section>
+</main>
+<script>
+const HEARTBEAT_MS = 30000;
+const INDEX_NAME = "MEMORY.md";
+const token = new URLSearchParams(location.search).get("t") || "";
+const $ = (id) => document.getElementById(id);
+let current = null;
+
+async function api(method, route, body) {
+  const options = { method, headers: { "X-Token": token } };
+  if (body) {
+    options.headers["Content-Type"] = "application/json";
+    options.body = JSON.stringify(body);
+  }
+  const response = await fetch(route, options);
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(data.error || `HTTP ${response.status}`);
+  return data;
+}
+
+function showBanner(message) {
+  $("banner").textContent = message;
+  $("banner").style.display = "block";
+  for (const id of ["save", "delete", "refresh", "stop"]) $(id).disabled = true;
+  $("text").disabled = true;
+}
+
+// Frontmatter plus the blank lines after it. It is shown read-only and saved back byte for byte.
+const HEADER_PATTERN = /^---\r?\n[\s\S]*?\r?\n---\r?\n(?:\r?\n)*/;
+const ENTRY_PATTERN = /^(\s*)([^:#\s][^:]*):\s*(.*)$/;
+
+function splitHeader(text) {
+  const header = text.match(HEADER_PATTERN)?.[0] ?? "";
+  return { header, body: text.slice(header.length) };
+}
+
+function unquote(value) {
+  const quoted = value.length >= 2 && (value[0] === '"' || value[0] === "'") && value.at(-1) === value[0];
+  return quoted ? value.slice(1, -1) : value;
+}
+
+// Nested keys show as a dotted path, such as metadata.type.
+function headerEntries(header) {
+  const lines = header.trim().split(/\r?\n/).slice(1, -1);
+  const parents = [];
+  const entries = [];
+  for (const line of lines) {
+    const match = line.match(ENTRY_PATTERN);
+    if (!match) {
+      if (line.trim()) entries.push(["", line.trim()]);
+      continue;
+    }
+    const [, indent, key, value] = match;
+    while (parents.length && parents.at(-1).indent >= indent.length) parents.pop();
+    const path = [...parents.map((parent) => parent.key), key.trim()].join(".");
+    if (value === "") parents.push({ indent: indent.length, key: key.trim() });
+    else entries.push([path, unquote(value)]);
+  }
+  return entries;
+}
+
+function renderHeader(header) {
+  const list = $("header");
+  list.replaceChildren();
+  for (const [key, value] of headerEntries(header)) {
+    const term = document.createElement("dt");
+    const detail = document.createElement("dd");
+    term.textContent = key;
+    detail.textContent = value;
+    list.append(term, detail);
+  }
+  list.style.display = header ? "grid" : "none";
+}
+
+function isDirty() {
+  return current !== null && $("text").value !== current.body;
+}
+
+function renderList(projects) {
+  const list = $("list");
+  list.replaceChildren();
+  if (projects.length === 0) {
+    list.innerHTML = '<p class="empty">No memories found.</p>';
+    return;
+  }
+  for (const { project, files } of projects) {
+    const heading = document.createElement("h2");
+    heading.textContent = project;
+    list.append(heading);
+    for (const { name } of files) {
+      const button = document.createElement("button");
+      button.textContent = name;
+      button.dataset.project = project;
+      button.dataset.name = name;
+      button.setAttribute("aria-current", String(current?.project === project && current?.name === name));
+      button.addEventListener("click", () => openFile(project, name));
+      list.append(button);
+    }
+  }
+}
+
+async function refresh() {
+  try {
+    renderList(await api("GET", "/api/memories"));
+  } catch (error) {
+    $("status").textContent = error.message;
+  }
+}
+
+async function openFile(project, name) {
+  if (isDirty() && !confirm("Discard unsaved changes?")) return;
+  try {
+    const query = new URLSearchParams({ project, name });
+    const data = await api("GET", `/api/file?${query}`);
+    current = { project, name, ...splitHeader(data.text), mtime_ns: data.mtime_ns };
+  } catch (error) {
+    $("status").textContent = error.message;
+    return;
+  }
+  $("path").textContent = `${project} / ${name}`;
+  renderHeader(current.header);
+  $("text").value = current.body;
+  $("text").disabled = false;
+  $("save").disabled = false;
+  $("delete").disabled = name === INDEX_NAME;
+  $("status").textContent = "";
+  for (const button of $("list").querySelectorAll("button")) {
+    button.setAttribute("aria-current", String(button.dataset.project === project && button.dataset.name === name));
+  }
+}
+
+async function save() {
+  const body = $("text").value;
+  const { project, name, header, mtime_ns } = current;
+  try {
+    const data = await api("PUT", "/api/file", { project, name, text: header + body, mtime_ns });
+    current = { ...current, body, mtime_ns: data.mtime_ns };
+    $("status").textContent = "Saved.";
+  } catch (error) {
+    $("status").textContent = `Not saved: ${error.message}`;
+  }
+}
+
+async function remove() {
+  if (!confirm(`Delete ${current.name} from ${current.project}? This cannot be undone.`)) return;
+  try {
+    await api("DELETE", "/api/file", { project: current.project, name: current.name, mtime_ns: current.mtime_ns });
+  } catch (error) {
+    $("status").textContent = `Not deleted: ${error.message}`;
+    return;
+  }
+  current = null;
+  $("path").textContent = "Deleted. Choose a memory on the left.";
+  renderHeader("");
+  $("text").value = "";
+  $("text").disabled = true;
+  $("save").disabled = true;
+  $("delete").disabled = true;
+  $("status").textContent = "";
+  refresh();
+}
+
+async function stopServer() {
+  if (isDirty() && !confirm("Discard unsaved changes and stop?")) return;
+  await api("POST", "/api/stop").catch(() => {});
+  showBanner("Server stopped. You can close this tab.");
+}
+
+async function heartbeat() {
+  try {
+    await api("POST", "/api/heartbeat");
+  } catch {
+    showBanner("Server stopped. Run /memory-dashboard to start it again.");
+  }
+}
+
+$("refresh").addEventListener("click", refresh);
+$("save").addEventListener("click", save);
+$("delete").addEventListener("click", remove);
+$("stop").addEventListener("click", stopServer);
+$("text").addEventListener("input", () => { $("status").textContent = isDirty() ? "Unsaved changes." : ""; });
+window.addEventListener("beforeunload", (event) => { if (isDirty()) event.preventDefault(); });
+setInterval(heartbeat, HEARTBEAT_MS);
+refresh();
+</script>
+</body>
+</html>
