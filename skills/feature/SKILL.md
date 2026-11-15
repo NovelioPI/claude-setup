@@ -1,11 +1,11 @@
 ---
 name: feature
-description: Turn an idea into docs/features/<slug>/ with intent.md, spec.md, and plan.md, then build it. Use for a feature, meaning new behavior a user can see or work that spans sessions. Do not use for a fix or a small change.
+description: Turn an idea into docs/features/<NNN>-<slug>/ with intent.md, spec.md, and plan.md, then build it. Use for a feature, meaning new behavior a user can see or work that spans sessions. Do not use for a fix or a small change.
 ---
 
 # Build a feature
 
-Each feature lives in `docs/features/<slug>/` in the project. Fill the templates in `templates/` and follow `rules/doc-style.md`.
+Each feature lives in `docs/features/<NNN>-<slug>/` in the project. `<NNN>` is the next number: the highest in `docs/features/` plus one, zero-padded to three digits (`001`, `002`). Never renumber a folder. Fill the templates in `templates/` and follow `rules/doc-style.md`.
 
 In a `small` tier project, `rules/project-tiers.md` overrides this skill: run Intent and Plan only, with no issue and no commit of these files.
 
@@ -18,7 +18,7 @@ In a `small` tier project, `rules/project-tiers.md` overrides this skill: run In
 
 Each file has a `Status:` line: `draft`, `accepted`, or `done`. Change it only at the step that says so. Each accepted file gets its own commit, so the git log records who asked for what and who accepted it.
 
-If `docs/features/<slug>/` already exists, read it and resume at the first file that is not `accepted`.
+If a folder for the feature already exists in `docs/features/` (match the slug, ignore the number), read it and resume at the first file that is not `accepted`.
 
 ## Board
 
@@ -78,7 +78,7 @@ Write the decisions that block the work in Open questions, as the table in the t
 Scan the file for `TBD`, an empty cell, and two rows that contradict each other. Fix them inline. Close Open questions with AskUserQuestion, up to four rows each round, in table order. Record each answer in its row. A question the user wants to leave open stays, marked `carried`.
 
 Ask the user to accept the intent. On acceptance:
-1. Create the issue with `gh issue create`: the intent title, the labels that `rules/project-tiers.md` names, and a body that links `docs/features/<slug>/` on the repo's default branch. Add it with `gh project item-add <number> --owner <owner> --url <issue-url>`, then set it to Planning.
+1. Create the issue with `gh issue create`: the intent title, the labels that `rules/project-tiers.md` names, and a body that links `docs/features/<NNN>-<slug>/` on the repo's default branch. Add it with `gh project item-add <number> --owner <owner> --url <issue-url>`, then set it to Planning.
 2. Write the issue URL in the `Issue:` line, set `Status: accepted`, and commit: `docs: Add intent for <slug>`.
 
 ## 2 Spec

@@ -27,7 +27,7 @@ What each file in this repo does, how it loads, and which skills are tracked.
 | `hooks/explorer-readonly.sh` | `PreToolUse` guard for the `explorer` and `researcher` agents: allows read-only Bash commands |
 | `hooks/stop-gate.sh` | `Stop` check: runs the adapter's `check` on changed files, except `.claude/skills/` and paths in `.claude/quality-ignore`; also blocks a new suppression comment without `Reason:` on its line; blocks a turn once, and a commit every time; skips when nothing changed since its last run, but a commit only after a pass |
 | `hooks/notify.sh` | Notification hook: Linux notification, Windows toast, or a bell |
-| `skills/feature/` | `feature`: writes `docs/features/<slug>/` intent, spec, and plan from templates; stops for approval and commits after each file; then builds and verifies |
+| `skills/feature/` | `feature`: writes `docs/features/<NNN>-<slug>/` intent, spec, and plan from templates; stops for approval and commits after each file; then builds and verifies |
 | `skills/attribution/SKILL.md` | `/attribution on` or `off`: sets `attribution` in `settings.json` |
 | `skills/memory-dashboard/` | `/memory-dashboard`: a local page to read, edit, and delete auto-memory files from every project; stops when the tab closes, or on `/memory-dashboard stop` |
 | `skills/verify-this/`, `skills/control-ui/`, `skills/control-cli/`, `skills/deslop/` | Claim verdicts, browser and terminal drivers, code cleanup; copied from `cursor/plugins` `cursor-team-kit` (MIT) |
