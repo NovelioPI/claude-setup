@@ -30,4 +30,4 @@ Run the `verifier` agent only when a proof needs a person or a running system, o
 
 When you skip it, run the proving command yourself and show its output before you report done.
 
-Give it the claims only: the Behavior claims in `spec.md`, or one stated claim when there is no spec. Do not give it your account of the work. Report its verdicts and evidence paths. A verdict counts only while `HEAD` matches its `Commit:` line. `NOT VERIFIED` or `INCONCLUSIVE` on any claim means the task is not done.
+Give it the claims only: the Behavior claims in `spec.md`, or one stated claim when there is no spec. Do not give it your account of the work. Report its verdicts and evidence paths. Run it on the uncommitted change, before the commit. A verdict counts only while `HEAD` and the hash of `git diff HEAD` match its `Commit:` and `Diff:` lines. `NOT VERIFIED` or `INCONCLUSIVE` on any claim means the task is not done.

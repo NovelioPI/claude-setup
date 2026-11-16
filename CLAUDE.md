@@ -31,7 +31,7 @@ Before you report done, follow the Independent check in `rules/verification.md`.
 - A test, spec, or threshold looks wrong: stop and report. Never edit a test, special-case an input, or weaken an assertion to make it pass.
 - A code change invalidates a doc: update the doc in the same turn.
 - A security-sensitive change: run `security-review` before the merge.
-- Before you propose a commit, run `deslop` on the diff.
+- Before you propose a commit, run `deslop` on the diff, then the Independent check when it applies. Commit only when every check passes: change, verify, commit.
 - End each task with one line each: what changed, why, and what you were unsure about. Skip an empty line. Say so if a test failed or was skipped. Then propose the commit.
 - A project with no `CLAUDE.md`: run `/init`, then cut the result to one page with four sections: Commands (build, test, lint, each with a sample healthy output), Conventions, Architecture, and Things Claude gets wrong. Put a `Tier:` line at the top.
 - When I correct the same mistake twice in a project, add the rule that prevents it to that project's `CLAUDE.md` under Things Claude gets wrong. Save any other mistake or correction to memory. Do not save your decisions.
