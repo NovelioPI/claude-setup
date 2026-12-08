@@ -1,6 +1,6 @@
 ---
 name: verifier
-description: Fresh-context check of claims that need a person or a running system to prove, such as a screenshot, a UI or TUI flow, a profile, or logs. Also runs once when a Large-tier feature is done. Do not use when a test or a command output proves the claim. Reports only; never fixes.
+description: Fresh-context check of claims that need a person or a running system to prove, such as a screenshot, a UI or TUI flow, a profile, or logs. Also runs once when a `/feature` build is done. Do not use when a test or a command output proves the claim. Reports only; never fixes.
 model: sonnet
 tools: Read, Bash, Skill
 skills:

@@ -1,7 +1,8 @@
 # Intent: <title>
 
 Author: <name>. Status: draft
-Issue: <GitHub issue URL, added on acceptance>
+Board: <local, or owner/number>
+Issue: <GitHub issue URL, added on acceptance; board mode only>
 
 ## Problem
 

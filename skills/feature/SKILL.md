@@ -1,13 +1,12 @@
 ---
 name: feature
-description: Turn an idea into docs/features/<NNN>-<slug>/ with intent.md, spec.md, and plan.md, then build it. Use for a feature, meaning new behavior a user can see or work that spans sessions. Do not use for a fix or a small change.
+description: Turn an idea into docs/features/<NNN>-<slug>/ with intent.md, spec.md, and plan.md, then build and verify it. Runs only when the user types /feature.
+disable-model-invocation: true
 ---
 
 # Build a feature
 
 Each feature lives in `docs/features/<NNN>-<slug>/` in the project. `<NNN>` is the next number: the highest in `docs/features/` plus one, zero-padded to three digits (`001`, `002`). Never renumber a folder. Fill the templates in `templates/` and follow `rules/doc-style.md`.
-
-In a `small` tier project, `rules/project-tiers.md` overrides this skill: run Intent and Plan only, with no issue and no commit of these files.
 
 | Step | Writes | Then | Board status |
 |---|---|---|---|
@@ -20,9 +19,18 @@ Each file has a `Status:` line: `draft`, `accepted`, or `done`. Change it only a
 
 If a folder for the feature already exists in `docs/features/` (match the slug, ignore the number), read it and resume at the first file that is not `accepted`.
 
+## Mode
+
+| Call | Mode | `Board:` line in `intent.md` |
+|---|---|---|
+| `/feature <idea>` | Local: the files in `docs/features/` only | `local` |
+| `/feature --board <owner>/<number> <idea>` | GitHub Project: an issue, board statuses, and labels | `<owner>/<number>` |
+
+Write the `Board:` line in step 1. On resume, read the mode from that line. In local mode, skip every step that touches the issue, the board, or `gh`.
+
 ## Board
 
-The GitHub issue holds the status and a link. The files hold the content. The board is the GitHub Project on the `Board: <owner>/<number>` line in the project `CLAUDE.md`. Set the status in the same step that changes a `Status:` line:
+Board mode only. The GitHub issue holds the status and a link. The files hold the content. The board is the GitHub Project on the `Board:` line in `intent.md`. Set the status in the same step that changes a `Status:` line:
 
 ```bash
 gh project item-edit <number> --owner <owner> --url <issue-url> --field Status --value <status>
@@ -30,9 +38,11 @@ gh project item-edit <number> --owner <owner> --url <issue-url> --field Status -
 
 When the issue and a file disagree, the file wins: set the issue to match it. If a `gh` call fails, report it and go on; never let a tracker error block the feature.
 
-If the project `CLAUDE.md` has no `Board:` line, list the boards with `gh project list --owner <owner>`, ask the user which one to use, then write the line under Commands. If the board's Status field lacks Planning, Ready, Building, Verifying, or Done, name the missing ones and ask the user to add them in the board settings. Do not edit the field yourself: another agent may share the board.
+If the board's Status field lacks Planning, Ready, Building, Verifying, or Done, name the missing ones and ask the user to add them in the board settings. Do not edit the field yourself: another agent may share the board.
 
 When the board has an Agent field, set it to Claude when the issue goes to Building. Leave an item another agent owns alone.
+
+Label each issue with one or more `area:<subsystem>` labels from the repo's set, and `security` when it touches auth, tenancy, secrets, or untrusted input. With no set yet, create one from the source subsystems; skip areas in a one-subsystem repo. Do not add labels for what a board field already holds.
 
 If the project has no `CLAUDE.md`, follow the project CLAUDE.md rule in the global `CLAUDE.md` before step 1.
 
@@ -78,7 +88,7 @@ Write the decisions that block the work in Open questions, as the table in the t
 Scan the file for `TBD`, an empty cell, and two rows that contradict each other. Fix them inline. Ask the Open questions in chat, up to four rows each round, in table order. Record each answer in its row. A question the user wants to leave open stays, marked `carried`.
 
 Ask the user to accept the intent. On acceptance:
-1. Create the issue with `gh issue create`: the intent title, the labels that `rules/project-tiers.md` names, and a body that links `docs/features/<NNN>-<slug>/` on the repo's default branch. Add it with `gh project item-add <number> --owner <owner> --url <issue-url>`, then set it to Planning.
+1. Create the issue with `gh issue create`: the intent title, the labels from Board, and a body that links `docs/features/<NNN>-<slug>/` on the repo's default branch. Add it with `gh project item-add <number> --owner <owner> --url <issue-url>`, then set it to Planning.
 2. Write the issue URL in the `Issue:` line, set `Status: accepted`, and commit: `docs: Add intent for <slug>`.
 
 ## 2 Spec
@@ -112,4 +122,27 @@ The plan is done when someone who never saw this conversation could build the ch
 
 Set the issue to Building, then follow Order of work. When the build departs from the plan, update `plan.md` in the same commit as the code that departs, and say so in the commit body.
 
-When all work is done, set the issue to Verifying and run the Independent check in `rules/verification.md` against every claim in Proof, with `Run: feature`. On any `NOT VERIFIED` or `INCONCLUSIVE`, set it back to Building and fix. Run it before the commit, on the uncommitted change. When every claim is `VERIFIED`, set the plan to `Status: done`, commit it with the last change with a `Closes #<n>` trailer, and set the issue to Done. Post the verifier's verdicts and evidence paths as a comment on the issue with `gh issue comment`.
+When all work is done, set the issue to Verifying and run the Independent check in Verification against every claim in Proof, with `Run: feature`. On any `NOT VERIFIED` or `INCONCLUSIVE`, set it back to Building and fix. When every claim is `VERIFIED`, set the plan to `Status: done`, commit it with the last change with a `Closes #<n>` trailer, and set the issue to Done. Post the verifier's verdicts and evidence paths as a comment on the issue with `gh issue comment`.
+
+## Verification
+
+### Proof
+
+- Check the real artifact, not a proxy. "It compiles" and "the tests pass" do not prove what a user sees.
+- Script each check so anyone can run it again. Keep its output.
+- When a result surprises you, suspect how you observed it before you suspect the system.
+
+### Order
+
+- Split work into small units. Each unit ends in a passing check before the next one starts.
+- For a bug, write the failing test first. Show that it fails for the intended reason, and commit it. Then fix the code without editing that test.
+
+### Tests
+
+A test must fail when the behavior breaks, and pass when only the internals change. Take the expected value from the requirement, not from the code.
+
+### Independent check
+
+Run the `verifier` agent once when the build is done, with `Run: feature`. During the build, run it also for a claim that needs a screenshot, a UI or TUI flow, a CPU or memory profile, or service logs. For a claim that a test, a type check, or a command output proves, run that command yourself and show its output.
+
+Give it the claims only: the Behavior claims in `spec.md`. Do not give it your account of the work. Report its verdicts and evidence paths. Run it on the uncommitted change, before the commit. A verdict counts only while `HEAD` and the hash of `git diff HEAD` match its `Commit:` and `Diff:` lines. `NOT VERIFIED` or `INCONCLUSIVE` on any claim means the feature is not done.

@@ -7,13 +7,11 @@ What each file in this repo does, how it loads, and which skills are tracked.
 | Path | Purpose |
 |---|---|
 | `settings.json` | Model, effort, output style, permission rules, hooks, status line |
-| `CLAUDE.md` | How Claude works in every project: planning, verification, execution, compaction. Chat shape lives in the output style |
+| `CLAUDE.md` | How Claude works in every project: generalization, execution, compaction. Chat shape lives in the output style |
 | `rules/code-quality.md` | Coding, comment, typing, test, and file-layout rules |
 | `rules/plain-words.md` | Word replacements for chat text and commit messages |
 | `rules/commit-style.md` | Commit subject, body, word, and trailer rules |
 | `rules/doc-style.md` | Style for a document a human reads |
-| `rules/project-tiers.md` | What a `small` and a `large` project use: intent and plan files, the `feature` skill, the GitHub Project board, workflows |
-| `rules/verification.md` | Proof, test, and independent-check rules, adapted from pstack principles (MIT) |
 | `guides/code-quality-python.md` | Python form of those rules |
 | `guides/code-quality-typescript.md` | TypeScript and JavaScript form |
 | `guides/code-quality-dart.md` | Dart form, with Flutter rules |
@@ -29,7 +27,7 @@ What each file in this repo does, how it loads, and which skills are tracked.
 | `hooks/explorer-readonly.sh` | `PreToolUse` guard for the `explorer` and `researcher` agents: allows read-only Bash commands |
 | `hooks/stop-gate.sh` | `Stop` check: runs the adapter's `check` on changed files, except `.claude/skills/` and paths in `.claude/quality-ignore`; also blocks a new suppression comment without `Reason:` on its line; blocks a turn once, and a commit every time; skips when nothing changed since its last run, but a commit only after a pass |
 | `hooks/notify.sh` | Notification hook: Linux notification, Windows toast, or a bell |
-| `skills/feature/` | `feature`: writes `docs/features/<NNN>-<slug>/` intent, spec, and plan from templates; stops for approval and commits after each file; then builds and verifies |
+| `skills/feature/` | `/feature`, only when typed: writes `docs/features/<NNN>-<slug>/` intent, spec, and plan from templates; stops for approval and commits after each file; then builds and verifies. Local by default; `--board` tracks it on a GitHub Project. Its verification rules are adapted from pstack principles (MIT) |
 | `skills/attribution/SKILL.md` | `/attribution on` or `off`: sets `attribution` in `settings.json` |
 | `skills/memory-dashboard/` | `/memory-dashboard`: a local page to read, edit, and delete auto-memory files from every project; stops when the tab closes, or on `/memory-dashboard stop` |
 | `skills/verify-this/`, `skills/control-ui/`, `skills/control-cli/`, `skills/deslop/` | Claim verdicts, browser and terminal drivers, code cleanup; copied from `cursor/plugins` `cursor-team-kit` (MIT) |
@@ -50,7 +48,7 @@ What each file in this repo does, how it loads, and which skills are tracked.
 
 ## How rules and guides load
 
-Claude Code auto-loads every file under `rules/` with no import line needed. `plain-words.md`, `commit-style.md`, `verification.md`, and `project-tiers.md` load in every session. `code-quality.md` and `doc-style.md` have `paths:` frontmatter, so each loads only when Claude reads or edits a matching code or Markdown file. A Bash heredoc write does not trigger them. `guides/` is never auto-loaded: a pointer in `rules/code-quality.md` sends the agent there on its first edit in that language.
+Claude Code auto-loads every file under `rules/` with no import line needed. `plain-words.md` and `commit-style.md` load in every session. `code-quality.md` and `doc-style.md` have `paths:` frontmatter, so each loads only when Claude reads or edits a matching code or Markdown file. A Bash heredoc write does not trigger them. `guides/` is never auto-loaded: a pointer in `rules/code-quality.md` sends the agent there on its first edit in that language.
 
 An output style file does nothing on its own. `settings.json` activates one with `"outputStyle": "no-slop"`.
 
