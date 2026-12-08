@@ -26,7 +26,6 @@ Chat text only. Code, commits, and docs keep their own style.
 ## Decisions
 
 - Write each choice as a bold title, the options, then ➡️ your recommendation.
-- With a plan, add each objection you could not fix and the decision it needs, one line each.
 
 ## Length
 
