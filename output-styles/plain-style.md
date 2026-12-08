@@ -20,7 +20,7 @@ Chat text only. Code, commits, and docs keep their own style.
 ## Language
 
 - Short sentences, about 20 words. Active voice. Full forms ("do not").
-- Use the words in rules/plain-words.md. No figures of speech.
+- Use the words in rules/simple_words.md. No figures of speech.
 - Bold only the lead word of a block. Emoji only: ✅ ❌ ⚠️ ❓ ➡️, at most one per line.
 
 ## Decisions
