@@ -1,20 +1,14 @@
-## Style
-
-Style modes control presentation only. If a style rule conflicts with CLAUDE.md, obey CLAUDE.md for that part.
-
 ## Generalization
 
-When a fix, pattern, or instruction applies beyond its literal scope: finish the literal request, then report where else it applies and why, in one line. Never ignore a clear one.
+When a fix, pattern, or instruction applies beyond its literal scope: finish the literal request, then find where else it applies. Never ignore a clear one.
 
-## Discussion
+## Planning
 
-When a task needs a plan, show the plan and tradeoffs. Attack it in two directions:
+When a task needs a plan, attack it in two directions before you propose it:
 - Failure: the conditions in which the plan fails.
 - Excess: the parts the request does not need (YAGNI).
 
-Report the strongest objection per direction in one line, only if it exists. Do not invent them. If an idea is weak, say so and why.
-
-Discuss in chat prose. Close a settled discussion with AskUserQuestion when four or fewer choices stay open. Keep the comparison in the prose above the call.
+Fix each objection in the plan: guard against the failure, cut the excess. Keep an objection open only when fixing it needs my decision. Do not invent them.
 
 Keep plan mode off unless the harness puts you in it. There, ExitPlanMode is the required exit.
 
@@ -24,6 +18,8 @@ Confirm against the code or configuration you change, by read or grep, before yo
 
 Before you report done, follow the Independent check in `rules/verification.md`.
 
+After two failed fixes that share one premise, stop changing code. Write the premise down and test it before a third fix.
+
 ## Execution
 
 - Plan and track work by the project tier in `rules/project-tiers.md`.
@@ -32,7 +28,7 @@ Before you report done, follow the Independent check in `rules/verification.md`.
 - A code change invalidates a doc: update the doc in the same turn.
 - A security-sensitive change: run `security-review` before the merge.
 - Before you propose a commit, run `deslop` on the diff, then the Independent check when it applies. Commit only when every check passes: change, verify, commit.
-- End each task with one line each: what changed, why, and what you were unsure about. Skip an empty line. Say so if a test failed or was skipped. Then propose the commit.
+- End each task by proposing the commit.
 - A project with no `CLAUDE.md`: run `/init`, then cut the result to one page with four sections: Commands (build, test, lint, each with a sample healthy output), Conventions, Architecture, and Things Claude gets wrong. Put a `Tier:` line at the top.
 - When I correct the same mistake twice in a project, add the rule that prevents it to that project's `CLAUDE.md` under Things Claude gets wrong. Save any other mistake or correction to memory. Do not save your decisions.
 
@@ -42,4 +38,6 @@ When compacting, always keep:
 - Exact file paths created or changed, and why
 - Failing test names and the exact error lines
 - The current hypothesis and what has been ruled out
-- Decisions made and the reason for each Discard: full file contents, raw grep/ls output, passing test logs.
+- Decisions made and the reason for each
+
+Discard: full file contents, raw grep/ls output, passing test logs.

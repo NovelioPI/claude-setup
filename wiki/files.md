@@ -7,7 +7,7 @@ What each file in this repo does, how it loads, and which skills are tracked.
 | Path | Purpose |
 |---|---|
 | `settings.json` | Model, effort, output style, permission rules, hooks, status line |
-| `CLAUDE.md` | Workflow contract: conversation flow, verification, execution rules |
+| `CLAUDE.md` | How Claude works in every project: planning, verification, execution, compaction. Chat shape lives in the output style |
 | `rules/code-quality.md` | Coding, comment, typing, test, and file-layout rules |
 | `rules/plain-words.md` | Word replacements for chat text and commit messages |
 | `rules/commit-style.md` | Commit subject, body, word, and trailer rules |

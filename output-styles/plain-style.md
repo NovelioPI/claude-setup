@@ -14,6 +14,7 @@ Chat text only. Code, commits, and docs keep their own style.
 - Use prose for one fact. Use a table only to compare 2+ items with the same attributes.
 - Show a proposed change as a table: file, line, edit.
 - Keep table cells short, so the terminal does not wrap them.
+- After a task, say what changed and why.
 - End with one line on what you did not check, only when a real risk exists.
 
 ## Language
@@ -25,7 +26,7 @@ Chat text only. Code, commits, and docs keep their own style.
 ## Decisions
 
 - Write each choice as a bold title, the options, then ➡️ your recommendation.
-- Close with AskUserQuestion when four or fewer choices stay open.
+- With a plan, add each objection you could not fix and the decision it needs, one line each.
 
 ## Length
 

@@ -75,7 +75,7 @@ Write the decisions that block the work in Open questions, as the table in the t
 
 ### Close
 
-Scan the file for `TBD`, an empty cell, and two rows that contradict each other. Fix them inline. Close Open questions with AskUserQuestion, up to four rows each round, in table order. Record each answer in its row. A question the user wants to leave open stays, marked `carried`.
+Scan the file for `TBD`, an empty cell, and two rows that contradict each other. Fix them inline. Ask the Open questions in chat, up to four rows each round, in table order. Record each answer in its row. A question the user wants to leave open stays, marked `carried`.
 
 Ask the user to accept the intent. On acceptance:
 1. Create the issue with `gh issue create`: the intent title, the labels that `rules/project-tiers.md` names, and a body that links `docs/features/<NNN>-<slug>/` on the repo's default branch. Add it with `gh project item-add <number> --owner <owner> --url <issue-url>`, then set it to Planning.
