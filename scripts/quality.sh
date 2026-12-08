@@ -6,12 +6,27 @@
 
 MAX_COGNITIVE=15
 MAX_NESTING=5
-MAX_PARAMETERS=4
+RUFF=ruff@0.17.6
+COMPLEXIPY=complexipy@9.0.0
 
 cd "${CLAUDE_PROJECT_DIR:-$PWD}" || exit 0
 
 # Reason: a missing tool is a machine problem, so it must never block Claude.
 have() { command -v "$1" >/dev/null 2>&1; }
+
+# Reason: an offline uvx cannot fetch the tool, and a missing tool must not block.
+uvx_ready() { have uvx && uvx "$1" --version >/dev/null 2>&1; }
+
+# Reason: the project's own ruff matches its CI, so the pinned copy is only a fallback.
+set_ruff() {
+  if [ -x .venv/bin/ruff ]; then
+    ruff=(.venv/bin/ruff)
+  elif uvx_ready "$RUFF"; then
+    ruff=(uvx "$RUFF")
+  else
+    return 1
+  fi
+}
 
 has_config() {
   local name
@@ -28,12 +43,11 @@ check_limits() {
   # Reason: -L 100000 turns off lizard's default length limit, which the rules do not set.
   result=$(uvx lizard@1.24.1 -Ecognitive -ENS -C 1000 -L 100000 -w \
            -T cognitive_complexity="$MAX_COGNITIVE" -T max_nested_structures="$MAX_NESTING" \
-           -T parameter_count="$MAX_PARAMETERS" "$1" 2>&1) && return 0
+           "$1" 2>&1) && return 0
   # Reason: an offline uvx fails with no warning line, and a missing tool must not block.
   grep -q 'warning:' <<< "$result" || return 0
   printf '%s\n' "$result"
-  printf 'Limits: cognitive complexity %s, nesting %s, parameters %s.\n' \
-    "$MAX_COGNITIVE" "$MAX_NESTING" "$MAX_PARAMETERS"
+  printf 'Limits: cognitive complexity %s, nesting %s.\n' "$MAX_COGNITIVE" "$MAX_NESTING"
 }
 
 # Reason: uvx has no project libraries, so only the project's own tools run.
@@ -47,12 +61,13 @@ project_tool() {
 
 # Reason: a formatter with no project config rewrites the whole file in its own style.
 format_file() {
+  local -a ruff=()
   case "$1" in
     *.py)
-      have uvx || return 0
       if has_config ruff.toml .ruff.toml || grep -q '^\[tool\.ruff' pyproject.toml 2>/dev/null; then
-        uvx ruff format --quiet "$1"
+        set_ruff && "${ruff[@]}" format --quiet "$1"
       fi
+      have uvx || return 0
       # Reason: blanken exits 1 when it adds blank lines, which is a fix and not a failure.
       uvx blanken "$1" >/dev/null 2>&1 || true
       ;;
@@ -72,15 +87,21 @@ format_file() {
 
 lint_file() {
   local result
+  local -a ruff=()
   case "$1" in
     *.py)
-      have uvx || return 0
-      result=$(uvx ruff check --fix --quiet "$1" 2>&1) || printf '%s\n' "$result"
-      result=$(uvx complexipy --plain --failed --max-complexity-allowed "$MAX_COGNITIVE" \
-               "$1" 2>&1) || printf '%s\n' "$result"
-      result=$(uvx ruff check --isolated --preview --select PLR1702,PLR0913,BLE001,S110 \
-               --config "lint.pylint.max-args = $MAX_PARAMETERS" \
-               --config "lint.pylint.max-nested-blocks = $MAX_NESTING" "$1" 2>&1) || printf '%s\n' "$result"
+      if set_ruff; then
+        result=$("${ruff[@]}" check --fix --quiet "$1" 2>&1) || printf '%s\n' "$result"
+      fi
+      if uvx_ready "$COMPLEXIPY"; then
+        result=$(uvx "$COMPLEXIPY" --plain --failed --max-complexity-allowed "$MAX_COGNITIVE" \
+                 "$1" 2>&1) || printf '%s\n' "$result"
+      fi
+      # Reason: this pass checks the rules' own limits, so it needs the pinned ruff, not the project's.
+      if uvx_ready "$RUFF"; then
+        result=$(uvx "$RUFF" check --isolated --preview --select PLR1702,BLE001,S110 \
+                 --config "lint.pylint.max-nested-blocks = $MAX_NESTING" "$1" 2>&1) || printf '%s\n' "$result"
+      fi
       ;;
     *.ts|*.tsx|*.js|*.jsx|*.mjs|*.cjs)
       if has_biome; then

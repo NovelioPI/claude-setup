@@ -37,7 +37,7 @@ What each file in this repo does, how it loads, and which skills are tracked.
 | `agents/explorer.md` | Read-only subagent that searches the code and returns a report of 400 words or less |
 | `agents/researcher.md` | Read-only subagent for web and doc research; a short tool list keeps its start context small |
 | `statusline-command.sh` | Status line: model, effort, cache, usage bars, and a `/compact` hint |
-| `scripts/quality.sh` | Language adapter: lint by language, format only with a project formatter config (Python also runs blanken for blank lines), Python silent errors, and limits of cognitive complexity 15, nesting 5, and 4 parameters (complexipy and ruff for Python, lizard for TS, JS, Kotlin, and C/C++); type-checks (mypy, or pyright with a pyright config) and runs `tests/unit` only with a Python project config, and runs `vitest --changed` |
+| `scripts/quality.sh` | Language adapter: lint by language, format only with a project formatter config (Python also runs blanken for blank lines), Python silent errors, and limits of cognitive complexity 15 and nesting 5 (pinned complexipy and ruff for Python, with the project's `.venv` ruff for its own config, lizard for TS, JS, Kotlin, and C/C++); type-checks (mypy, or pyright with a pyright config) and runs `tests/unit` only with a Python project config, and runs `vitest --changed` |
 | `scripts/install.sh` | Set up a new device; safe to re-run |
 | `scripts/test-explorer-readonly.sh` | Regression test for `hooks/explorer-readonly.sh`: pipes inside quotes, and commands it must block |
 | `scripts/test-quality-scope.sh` | Regression test for the gates' file scope: ignored paths, the protected ignore list, and Python checks with no Python config |

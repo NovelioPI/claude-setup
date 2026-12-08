@@ -9,6 +9,10 @@ Definition: cognitive debt = the mental effort a reader needs to hold code in mi
 
 Before your first edit to a file in a language below, read that language's guide. It gives the language form of the rules here. Python: `~/.claude/guides/code-quality-python.md`. TypeScript and JavaScript: `~/.claude/guides/code-quality-typescript.md`. Dart and Flutter: `~/.claude/guides/code-quality-dart.md`.
 
+### Depth
+
+Prefer a deep module: a small interface over a lot of behavior. Do not split code into shallow pieces whose interface is as large as their body. Risk: if each piece hides almost nothing, then a reader must hold every piece in mind to follow one behavior.
+
 ### Comments and docstrings
 
 Default: write no comment and no docstring. Add one only when the user asks for it, or when a hidden constraint, a subtle invariant, or a workaround would make a reader change the code wrongly without it. Do not write a docstring for a private or internal function. Write one line only for a public function docstring, and only when the signature does not already say what it does. Do not write a comment that restates the code. Write a comment only for a non-obvious reason behind a choice. Push a multi-sentence explanation into a doc file, not a docstring or a comment block. Write a doc file only when asked.
@@ -19,7 +23,7 @@ Use simple English. See @rules/plain-words.md for the word tables. Do not use a 
 
 ### Functions
 
-Do not extract a function that is called once, unless it removes real duplication or names a non-obvious step. Inline a single-use helper into its caller. A function does one job. Split a function only when it does two or more unrelated jobs, not to shorten line count. Return early with a guard clause instead of nesting conditions. A function returns a value or changes state, never both. Do not pass a boolean that picks behavior. Write two functions instead. Cap a function at four parameters. Group values that always travel together into one type. Rename a function as soon as its name stops matching its job. Put a function in the module that owns the data it reads most. Extract a single-use fragment when you had to read it twice to name it. Merge conditions that produce the same result into one condition. Pass the whole object when the callee reads three or more of its fields.
+Do not extract a function that is called once, unless it removes real duplication or names a non-obvious step. Inline a single-use helper into its caller. A function does one job. Split a function only when it does two or more unrelated jobs, not to shorten line count. Return early with a guard clause instead of nesting conditions. A function returns a value or changes state, never both. Do not pass a boolean that picks behavior. Write two functions instead. Group values that always travel together into one type. Rename a function as soon as its name stops matching its job. Put a function in the module that owns the data it reads most. Extract a single-use fragment when you had to read it twice to name it. Merge conditions that produce the same result into one condition. Pass the whole object when the callee reads three or more of its fields.
 
 ### Types
 

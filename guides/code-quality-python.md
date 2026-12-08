@@ -18,7 +18,7 @@ Write a docstring with `"""`, on one line, for a public function only. Cap a doc
 
 Base: Types.
 
-Name the real type: a concrete class, `TypedDict`, `Protocol`, or a union of concrete types. Use `Any` only at a true boundary with untyped external input. At the boundary, validate into a `TypedDict`, a `pydantic` model, or a `cast()` right after the call. Use `X | None`, not `Optional[X]`. Use a builtin generic (`list[int]`), not the `typing` alias (`List[int]`). Use `Literal` or a string enum for a fixed set of strings, not a bare `str`. Use `TypedDict` only for a dict that crosses an external boundary. `TypedDict` checks nothing at run time. Use a `Protocol` with `__call__` for a keyword or variadic callback. Use `Callable[..., T]` only when the argument list is truly free. Write `def f[T](x: T) -> T` instead of a module-level `TypeVar`.
+Name the real type: a concrete class, `TypedDict`, `Protocol`, or a union of concrete types. Use `Any` only at a true boundary with untyped external input. At the boundary, validate into a `pydantic` model, or check each field by hand before you build the type. Do not use `cast()` in place of that check. Risk: if `cast()` stands in for a check, then bad input passes the type check and fails later. Use `X | None`, not `Optional[X]`. Use a builtin generic (`list[int]`), not the `typing` alias (`List[int]`). Use `Literal` or a string enum for a fixed set of strings, not a bare `str`. Use `TypedDict` only for a dict that crosses an external boundary. `TypedDict` checks nothing at run time. Use a `Protocol` with `__call__` for a keyword or variadic callback. Use `Callable[..., T]` only when the argument list is truly free. Write `def f[T](x: T) -> T` instead of a module-level `TypeVar`.
 
 ### Errors
 

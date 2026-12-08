@@ -77,4 +77,19 @@ CLAUDE_PROJECT_DIR="$repo" bash "$home/scripts/quality.sh" check run.py >/dev/nu
 [ $? -ne 0 ] && grep -q mypy "$repo/calls.log"
 result $? "check runs mypy in a project with pyproject.toml"
 
+repo=$(mktemp -d)
+echo 'x = 1' > "$repo/clean.py"
+UV_OFFLINE=1 UV_CACHE_DIR="$repo/empty-cache" CLAUDE_PROJECT_DIR="$repo" \
+  bash "$home/scripts/quality.sh" lint clean.py >/dev/null 2>&1
+result $? "lint passes a clean .py file when uvx cannot fetch a tool"
+
+repo=$(mktemp -d)
+mkdir -p "$repo/.venv/bin"
+printf '#!/bin/bash\necho "$*" >> "%s/calls.log"\nexit 0\n' "$repo" > "$repo/.venv/bin/ruff"
+chmod +x "$repo/.venv/bin/ruff"
+echo 'x = 1' > "$repo/clean.py"
+CLAUDE_PROJECT_DIR="$repo" bash "$home/scripts/quality.sh" lint clean.py >/dev/null 2>&1
+grep -q '^check --fix' "$repo/calls.log"
+result $? "lint runs the project's own ruff"
+
 [ "$fails" -eq 0 ]
