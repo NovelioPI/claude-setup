@@ -1,17 +1,21 @@
 ---
 paths:
-  - "**/*.{py,pyi}"
+  - "**/*.{py,pyi,ipynb}"
 ---
 
 ## Python conventions
 
 These rules cover how Python code is shaped and laid out. Names follow `naming-conventions.md`; comments follow `comments-conventions.md`.
 
+A notebook is for one-time analysis, so its code stays simple. A line that starts with *Notebook* says what changes for a notebook.
+
 ### Functions
 
 - A function has no line limit and no argument limit, because a split made only to meet a limit makes the reader jump between functions to follow one flow. A long function that reads top to bottom is fine.
 - Split a function when the split makes it easier to read, as in rule 3 of `comments-conventions.md`: a part with its own job and a name that lets the reader skip its body, such as `validate_invoice_payload`.
 - Do not group arguments into an object only to shorten a signature, because the call site then hides what the function needs.
+
+*Notebook:* write the steps at the top level of a cell. Add a function only when several cells repeat a step, because code that runs once does not need a name.
 
 ### Blank lines
 
@@ -35,6 +39,8 @@ def load_orders(path: Path) -> list[Order]:
 
 Put a private function that only one class uses inside that class, as a `@staticmethod` when it does not use `self`, because its place then shows who owns it and it moves with the class. Keep a private function at module level only when more than one class or module-level function uses it.
 
+*Notebook:* does not apply, because a notebook has no classes.
+
 ```python
 class InvoiceExporter:
     def export(self, invoices: list[Invoice]) -> str:
@@ -49,6 +55,8 @@ class InvoiceExporter:
 ### Dataclasses
 
 Use a dataclass only when the fields travel together through several functions or modules, or the object has methods, because then the name and the fields help the reader. For a value that one function returns to one caller, use a type hint such as `tuple[str, str]` or `dict[str, float]`, because a dataclass there adds a type to read and gives the reader nothing new.
+
+*Notebook:* do not write a class or dataclass. Keep data in a DataFrame, dict, or tuple, because notebook code runs once and a type is never reused.
 
 Bad:
 
@@ -86,3 +94,5 @@ Order a file so it reads from the top down, because a reader starts at the top a
 Order a class the same way: class attributes, `__init__`, other dunder methods, public methods, then private methods in the order they are first called.
 
 Put new code next to the code that uses it, not at the end of the file, because the end of the file is the place a reader looks last. A new helper for one class goes inside that class; a new type goes with the other types.
+
+*Notebook:* put imports and constants in the first cell, then the cells in the order they run. Define a function in the cell before its first use, because the reader follows the cells from the top.

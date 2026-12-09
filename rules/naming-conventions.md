@@ -14,7 +14,7 @@ Follow the names the project already uses. Where it has no pattern, follow the l
 - Use one word for one concept across the code, because the reader assumes different words mean different things. For example: Do not mix `fetch`, `get`, and `load` for the same action.
 - Name a function that acts with a verb, `send_invoice`, and a boolean as a yes-or-no question, `is_ready` or `has_access`, because the call site then reads as a sentence.
 - Name a class for what it is, not `Manager`, `Helper`, or `Util`, because those names say nothing about the job and attract unrelated code.
-- Name a magic number as a constant, because an unexplained literal forces the reader to work out its meaning.
+- Name a magic number as a constant, because an unexplained literal forces the reader to work out its meaning. In a notebook, a number used once can stay in the code, because the cell output shows its effect next to it.
 
 ### Files
 
