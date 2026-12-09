@@ -36,10 +36,6 @@ done
 for t in gh rg; do
   have "$t" && say "$t" "present" || say "$t" "absent (optional)"
 done
-# The feature skill moves cards on a GitHub Project board, which needs this scope.
-if have gh && ! gh auth status 2>&1 | grep -q "'project'"; then
-  block "gh" "gh auth refresh -s project"
-fi
 
 NODE_MIN_MAJOR=20
 node_major=$(node -v 2>/dev/null | sed 's/^v//; s/\..*//')

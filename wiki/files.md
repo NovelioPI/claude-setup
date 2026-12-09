@@ -24,13 +24,14 @@ What each file in this repo does, how it loads, and which skills are tracked.
 | `hooks/lint-edited-file.sh` | `PostToolUse` step: lints the edited file with ruff and `block-spacing.py` (Python and notebooks), the project's biome or eslint (TypeScript), or cargo clippy (Rust), and passes the findings to Claude as context; never blocks. Ruff's size and argument limits are off, to match `rules/python-conventions.md` |
 | `hooks/block-spacing.py` | Reports a Python block with no blank line before or after it; checks each code cell of a notebook and skips magic and shell lines |
 | `hooks/notify.sh` | Notification hook: Linux notification, Windows toast, or a bell |
-| `skills/feature/` | `/feature`, only when typed: writes `docs/features/<NNN>-<slug>/` intent, spec, and plan from templates; stops for approval and commits after each file; then builds and verifies. Local by default; `--board` tracks it on a GitHub Project. Its verification rules are adapted from pstack principles (MIT) |
+| `skills/adr/` | `adr`: records an architecture decision in `docs/adr/NNNN-title.md` from the user's template, after approval; keeps an index and marks a replaced ADR as superseded. Adapted from affaan-m/ECC (MIT) |
+| `templates/readme.md` | README template that `rules/docs-conventions.md` points to; sections marked `(optional)` may be deleted |
 | `skills/attribution/SKILL.md` | `/attribution on` or `off`: sets `attribution` in `settings.json` |
 | `skills/memory-dashboard/` | `/memory-dashboard`: a local page to read, edit, and delete auto-memory files from every project; stops when the tab closes, or on `/memory-dashboard stop` |
 | `skills/verify-this/`, `skills/control-ui/`, `skills/control-cli/`, `skills/deslop/` | Claim verdicts, browser and terminal drivers, code cleanup; copied from `cursor/plugins` `cursor-team-kit` (MIT) |
 | `skills/create-verification-skill/`, `skills/maintain-verification-skill/` | Generate and audit a project `verify-<app>` skill; copied from `cursor/plugins` `pstack` (MIT), paths changed to `.claude/` |
 | `skills/tdd/` | `tdd`: red-green loop at agreed seams, only on `/tdd`; copied from `mattpocock/skills` commit `3f59913` (MIT) |
-| `agents/verifier.md` | Fresh-context Sonnet subagent that checks claims a test cannot prove with `verify-this`, plus the two nearest flows at feature end; a fixed tool list with no edit tools |
+| `agents/verifier.md` | Fresh-context Sonnet subagent that checks claims a test cannot prove with `verify-this`, a fixed tool list with no edit tools |
 | `agents/explorer.md` | Read-only subagent that searches the code and returns a report of 400 words or less |
 | `agents/researcher.md` | Read-only subagent for web and doc research; a short tool list keeps its start context small |
 | `statusline-command.sh` | Status line: model, effort, cache, usage bars, and a `/compact` hint |
@@ -49,7 +50,7 @@ An output style file does nothing on its own. `settings.json` activates one with
 
 ## Skills
 
-This repo tracks the skills written here, `feature`, `attribution`, and `memory-dashboard`, and MIT-licensed copies: `tdd`, `verify-this`, `control-ui`, `control-cli`, `deslop`, `create-verification-skill`, and `maintain-verification-skill`. Each copy keeps its LICENSE. Other skills are other people's work, so they are not redistributed.
+This repo tracks the skills written here, `attribution` and `memory-dashboard`, and MIT-licensed copies: `adr`, `tdd`, `verify-this`, `control-ui`, `control-cli`, `deslop`, `create-verification-skill`, and `maintain-verification-skill`. Each copy keeps its LICENSE. Other skills are other people's work, so they are not redistributed.
 
 | Skill | Source |
 |---|---|

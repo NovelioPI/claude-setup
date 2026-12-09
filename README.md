@@ -12,8 +12,7 @@ My global Claude Code config at `~/.claude/`.
 | No-slop chat style | Answer first with the reason that decides it, then stop; full answers when asked |
 | Status line | Model, effort, cache countdown, context and usage bars; a `/compact` hint at 30% context or more, or at 15% or more once the cache expires |
 | `cc` alias | `cc` starts `claude --dangerously-skip-permissions`; deny rules and blocking hooks still apply |
-| `feature` | `/feature` turns an idea into intent, spec, and plan files; you approve and it commits each one, then it builds and verifies. Runs only when you type it |
-| Board | `/feature --board <owner>/<number>` tracks the feature as an issue on that GitHub Project and sets its status with `gh`; without the flag, the files stay local |
+| `adr` | Records an architecture decision in `docs/adr/` from a fixed template, after you approve the draft; offers one when it sees a decision |
 | `attribution` | `/attribution on` or `off` turns the Claude co-author trailer on or off |
 | `memory-dashboard` | `/memory-dashboard` opens a local page to read, edit, and delete memories from every project; it stops when you close the tab |
 | Verification | `verify-this` gives VERIFIED, NOT VERIFIED, or INCONCLUSIVE from a fresh subagent; `control-ui` and `control-cli` drive the app |
@@ -38,15 +37,14 @@ This repo **is** `~/.claude`. Clone it into place; do not copy files out of it.
    ```
 4. Fix anything it reports as a blocker, then run it again.
 5. Restart Claude Code.
-6. For each repo you track with `--board`, make a GitHub Project whose Status field has Planning, Ready, Building, Verifying, and Done. Add a view filtered to Verifying, your review queue.
 
 ## Workflow
 
 Start `claude`, or `cc` to skip permission prompts, in the repo.
 
-1. Describe the task. For a feature, type `/feature`: it writes intent, spec, and plan, and you approve each one.
+1. Describe the task. When it needs a design choice, `adr` records the decision.
 2. The agent writes the code and runs the checks.
-3. When a claim needs a screenshot, a UI flow, a profile, or logs, or a `/feature` build is done, the `verifier` agent checks it in a fresh context and gives a verdict with evidence.
+3. When a claim needs a screenshot, a UI flow, a profile, or logs, the `verifier` agent checks it in a fresh context and gives a verdict with evidence.
 4. It reports what changed and what it was unsure about, then proposes a commit.
 
 ## More
@@ -54,7 +52,7 @@ Start `claude`, or `cc` to skip permission prompts, in the repo.
 | Page | Covers |
 |---|---|
 | [wiki/design.md](wiki/design.md) | Why it looks like this; what to copy; who it is not for |
-| [wiki/files.md](wiki/files.md) | Every file, how rules and guides load, tracked skills |
+| [wiki/files.md](wiki/files.md) | Every file, how rules load, tracked skills |
 | [wiki/guardrails.md](wiki/guardrails.md) | The git guard and its known gaps |
 | [wiki/installer.md](wiki/installer.md) | What the installer checks and installs |
 
