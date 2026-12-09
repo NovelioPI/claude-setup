@@ -25,20 +25,6 @@
           {
             "type": "command",
             "command": "bash ~/.claude/hooks/block-dangerous-git.sh"
-          },
-          {
-            "type": "command",
-            "command": "bash ~/.claude/hooks/commit-gate.sh",
-            "timeout": 300
-          }
-        ]
-      },
-      {
-        "matcher": "Write|Edit|MultiEdit|NotebookEdit",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "bash ~/.claude/hooks/protect-signal.sh"
           }
         ]
       }
@@ -59,18 +45,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash ~/.claude/hooks/post-edit.sh"
-          }
-        ]
-      }
-    ],
-    "Stop": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "bash ~/.claude/hooks/stop-gate.sh",
-            "timeout": 300
+            "command": "bash ~/.claude/hooks/lint-edited-file.sh",
+            "timeout": 120
           }
         ]
       }

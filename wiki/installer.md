@@ -9,7 +9,7 @@ The script is safe to re-run. It installs what needs no sudo and prints the comm
 | `git` | the clone | no, needs sudo |
 | `jq` | the hooks and the status line | no, needs sudo |
 | `node`, `npm` | `npx skills` and the language servers | no |
-| `uv` | `scripts/quality.sh` and the MLflow MCP server | yes |
+| `uv` | `uvx ruff` in the lint hook when no ruff is installed, and the MLflow MCP server | yes |
 | `typescript-language-server` | the LSP plugin, which gives the `LSP` tool to `explorer` | yes, by npm |
 | `claude` | the plugins `typescript-lsp` and `context7` | yes, by `claude plugin install` |
 | `gh`, `rg` | pull requests, the GitHub Project board, and search | no, optional; a `gh` token without the `project` scope is a blocker |

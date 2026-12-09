@@ -7,8 +7,8 @@ My global Claude Code config at `~/.claude/`.
 | Feature | What it does |
 |---|---|
 | Code and doc rules | Readable code, few comments, plain words, short commit messages |
-| Quality hooks | Format after each edit; lint and limits before a commit; type checks and tests before a turn ends |
-| Guards | Block unrecoverable git commands and edits to protected test files |
+| Lint hook | After each edit, lints the Python, TypeScript, or Rust file and shows the findings to Claude; never blocks |
+| Guards | Block unrecoverable git commands |
 | No-slop chat style | Answer first with the reason that decides it, then stop; full answers when asked |
 | Status line | Model, effort, cache countdown, context and usage bars; a `/compact` hint at 30% context or more, or at 15% or more once the cache expires |
 | `cc` alias | `cc` starts `claude --dangerously-skip-permissions`; deny rules and blocking hooks still apply |
@@ -55,7 +55,7 @@ Start `claude`, or `cc` to skip permission prompts, in the repo.
 |---|---|
 | [wiki/design.md](wiki/design.md) | Why it looks like this; what to copy; who it is not for |
 | [wiki/files.md](wiki/files.md) | Every file, how rules and guides load, tracked skills |
-| [wiki/guardrails.md](wiki/guardrails.md) | The git guard, the quality adapter, protected paths, known gaps |
+| [wiki/guardrails.md](wiki/guardrails.md) | The git guard and its known gaps |
 | [wiki/installer.md](wiki/installer.md) | What the installer checks and installs |
 
 MIT licensed.
