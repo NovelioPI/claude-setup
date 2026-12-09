@@ -89,7 +89,7 @@ Order a file so it reads from the top down, because a reader starts at the top a
 3. Types the module uses: type aliases, enums, dataclasses, `TypedDict`s. Put them here, not at the end, because the code below reads them.
 4. Public classes and functions, the most important first.
 5. Private module-level functions that several of the above share, in the order they are first called.
-6. `if __name__ == "__main__":` last. (opsional, if any)
+6. `if __name__ == "__main__":` last. (optional, if any)
 
 Order a class the same way: class attributes, `__init__`, other dunder methods, public methods, then private methods in the order they are first called.
 
