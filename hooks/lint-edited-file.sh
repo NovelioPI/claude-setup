@@ -1,9 +1,10 @@
 #!/bin/bash
-# PostToolUse hook. Lints the edited Python, TypeScript, or Rust file and passes
-# the findings to Claude as context. Never blocks, because the edit already happened.
+# PostToolUse hook. Lints the edited Python, notebook, TypeScript, or Rust file and
+# passes the findings to Claude as context. Never blocks, because the edit already happened.
 
 command -v jq >/dev/null || exit 0
-file=$(jq -r '.tool_input.file_path // empty')
+# NotebookEdit names its file `notebook_path`; the other edit tools use `file_path`.
+file=$(jq -r '.tool_input.file_path // .tool_input.notebook_path // empty')
 [ -f "$file" ] || exit 0
 dir=$(dirname "$file")
 HOOK_DIR=$(dirname "${BASH_SOURCE[0]}")
@@ -63,7 +64,7 @@ lint_rust() {
 }
 
 case $file in
-  *.py | *.pyi) findings=$(lint_python) ;;
+  *.py | *.pyi | *.ipynb) findings=$(lint_python) ;;
   *.ts | *.tsx | *.mts | *.cts) findings=$(lint_typescript) ;;
   *.rs) findings=$(lint_rust) ;;
   *) exit 0 ;;

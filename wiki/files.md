@@ -21,8 +21,8 @@ What each file in this repo does, how it loads, and which skills are tracked.
 | `licenses/i-have-adhd.txt` | MIT notice for `i-have-adhd.md` |
 | `hooks/block-dangerous-git.sh` | `PreToolUse` guard: blocks unrecoverable git commands |
 | `hooks/explorer-readonly.sh` | `PreToolUse` guard for the `explorer` and `researcher` agents: allows read-only Bash commands |
-| `hooks/lint-edited-file.sh` | `PostToolUse` step: lints the edited file with ruff and `block-spacing.py` (Python), the project's biome or eslint (TypeScript), or cargo clippy (Rust), and passes the findings to Claude as context; never blocks. Ruff's size and argument limits are off, to match `rules/python-conventions.md` |
-| `hooks/block-spacing.py` | Reports a Python block with no blank line before or after it |
+| `hooks/lint-edited-file.sh` | `PostToolUse` step: lints the edited file with ruff and `block-spacing.py` (Python and notebooks), the project's biome or eslint (TypeScript), or cargo clippy (Rust), and passes the findings to Claude as context; never blocks. Ruff's size and argument limits are off, to match `rules/python-conventions.md` |
+| `hooks/block-spacing.py` | Reports a Python block with no blank line before or after it; checks each code cell of a notebook and skips magic and shell lines |
 | `hooks/notify.sh` | Notification hook: Linux notification, Windows toast, or a bell |
 | `skills/feature/` | `/feature`, only when typed: writes `docs/features/<NNN>-<slug>/` intent, spec, and plan from templates; stops for approval and commits after each file; then builds and verifies. Local by default; `--board` tracks it on a GitHub Project. Its verification rules are adapted from pstack principles (MIT) |
 | `skills/attribution/SKILL.md` | `/attribution on` or `off`: sets `attribution` in `settings.json` |

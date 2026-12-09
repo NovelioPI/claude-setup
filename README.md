@@ -7,7 +7,7 @@ My global Claude Code config at `~/.claude/`.
 | Feature | What it does |
 |---|---|
 | Code and doc rules | Readable code, few comments, plain words, short commit messages |
-| Lint hook | After each edit, lints the Python, TypeScript, or Rust file and shows the findings to Claude; never blocks |
+| Lint hook | After each edit, lints the Python, notebook, TypeScript, or Rust file and shows the findings to Claude; never blocks |
 | Guards | Block unrecoverable git commands |
 | No-slop chat style | Answer first with the reason that decides it, then stop; full answers when asked |
 | Status line | Model, effort, cache countdown, context and usage bars; a `/compact` hint at 30% context or more, or at 15% or more once the cache expires |
