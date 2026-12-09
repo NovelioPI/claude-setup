@@ -72,12 +72,12 @@ cache_indicator=""
 now=$(date +%s)
 expires_at=""
 if [ "$caching_observed" = "true" ]; then
-  # Reason: a null expires_at means the last response wrote no cache, so the cache is already cold.
+  # A null expires_at means the last response wrote no cache, so the cache is already cold.
   expires_at=${cache_expires_at:-$now}
-  # Reason: bash arithmetic fails on a decimal, which would hide the hint without a message.
+  # Bash arithmetic fails on a decimal, which would hide the hint without a message.
   expires_at=${expires_at%%.*}
 elif [ -n "$transcript_path" ] && [ -f "$transcript_path" ]; then
-  # Reason: on Linux, BSD `stat -f %m` succeeds and prints file system info, so GNU form goes first.
+  # On Linux, BSD `stat -f %m` succeeds and prints file system info, so GNU form goes first.
   last_mtime=$(stat -c %Y "$transcript_path" 2>/dev/null || stat -f %m "$transcript_path" 2>/dev/null)
   [ -n "$last_mtime" ] && expires_at=$((last_mtime + CACHE_TTL))
 fi
@@ -96,7 +96,7 @@ COMPACT_CTX=30
 EXPIRED_COMPACT_CTX=15
 compact_hint=""
 if [ -n "$used_ctx" ]; then
-  # Reason: the Ctx bar rounds, so the hint rounds too and both show one number.
+  # The Ctx bar rounds, so the hint rounds too and both show one number.
   ctx_whole=$(awk -v p="$used_ctx" 'BEGIN{printf "%.0f", p}')
   if [ "$ctx_whole" -ge "$COMPACT_CTX" ]; then
     compact_hint="\033[1;38;5;209m⚑ /compact: context ${ctx_whole}%${RESET}"

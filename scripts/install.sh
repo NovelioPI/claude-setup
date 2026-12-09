@@ -11,7 +11,7 @@ say()   { printf '  %-12s %s\n' "$1" "$2"; }
 block() { say "$1" "MISSING  -> $2"; BLOCKERS=$((BLOCKERS + 1)); }
 have()  { command -v "$1" >/dev/null 2>&1; }
 
-# Reason: the install command differs per platform, and wrong advice is worse
+# The install command differs per platform, and wrong advice is worse
 # than none.
 pkg() {
   if   have brew;    then echo "brew install $1"
@@ -36,7 +36,7 @@ done
 for t in gh rg; do
   have "$t" && say "$t" "present" || say "$t" "absent (optional)"
 done
-# Reason: the feature skill moves cards on a GitHub Project board, which needs this scope.
+# The feature skill moves cards on a GitHub Project board, which needs this scope.
 if have gh && ! gh auth status 2>&1 | grep -q "'project'"; then
   block "gh" "gh auth refresh -s project"
 fi
@@ -82,7 +82,7 @@ echo
 echo "Plugins"
 PLUGINS="typescript-lsp@claude-plugins-official context7@anthropic-plugin-directory"
 if have claude; then
-  # Reason: a new machine has no official marketplace until the first interactive session.
+  # A new machine has no official marketplace until the first interactive session.
   claude plugin marketplace add anthropics/claude-plugins-official >/dev/null 2>&1
   for plugin in $PLUGINS; do
     claude plugin install "$plugin" >/dev/null 2>&1 && say "plugin" "$plugin" ||

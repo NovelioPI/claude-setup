@@ -11,13 +11,13 @@ COMPLEXIPY=complexipy@9.0.0
 
 cd "${CLAUDE_PROJECT_DIR:-$PWD}" || exit 0
 
-# Reason: a missing tool is a machine problem, so it must never block Claude.
+# A missing tool is a machine problem, so it must never block Claude.
 have() { command -v "$1" >/dev/null 2>&1; }
 
-# Reason: an offline uvx cannot fetch the tool, and a missing tool must not block.
+# An offline uvx cannot fetch the tool, and a missing tool must not block.
 uvx_ready() { have uvx && uvx "$1" --version >/dev/null 2>&1; }
 
-# Reason: the project's own ruff matches its CI, so the pinned copy is only a fallback.
+# The project's own ruff matches its CI, so the pinned copy is only a fallback.
 set_ruff() {
   if [ -x .venv/bin/ruff ]; then
     ruff=(.venv/bin/ruff)
@@ -36,21 +36,21 @@ has_config() {
 
 has_biome() { has_config biome.json biome.jsonc && [ -x node_modules/.bin/biome ]; }
 
-# Reason: -C 1000 turns off the cyclomatic limit, which rules/code-quality.md forbids.
+# -C 1000 turns off the cyclomatic limit, which rules/code-quality.md forbids.
 check_limits() {
   local result
   have uvx || return 0
-  # Reason: -L 100000 turns off lizard's default length limit, which the rules do not set.
+  # -L 100000 turns off lizard's default length limit, which the rules do not set.
   result=$(uvx lizard@1.24.1 -Ecognitive -ENS -C 1000 -L 100000 -w \
            -T cognitive_complexity="$MAX_COGNITIVE" -T max_nested_structures="$MAX_NESTING" \
            "$1" 2>&1) && return 0
-  # Reason: an offline uvx fails with no warning line, and a missing tool must not block.
+  # An offline uvx fails with no warning line, and a missing tool must not block.
   grep -q 'warning:' <<< "$result" || return 0
   printf '%s\n' "$result"
   printf 'Limits: cognitive complexity %s, nesting %s.\n' "$MAX_COGNITIVE" "$MAX_NESTING"
 }
 
-# Reason: uvx has no project libraries, so only the project's own tools run.
+# uvx has no project libraries, so only the project's own tools run.
 project_tool() {
   if [ -x ".venv/bin/$1" ]; then
     echo ".venv/bin/$1"
@@ -59,7 +59,7 @@ project_tool() {
   fi
 }
 
-# Reason: a formatter with no project config rewrites the whole file in its own style.
+# A formatter with no project config rewrites the whole file in its own style.
 format_file() {
   local -a ruff=()
   case "$1" in
@@ -68,11 +68,11 @@ format_file() {
         set_ruff && "${ruff[@]}" format --quiet "$1"
       fi
       have uvx || return 0
-      # Reason: blanken exits 1 when it adds blank lines, which is a fix and not a failure.
+      # blanken exits 1 when it adds blank lines, which is a fix and not a failure.
       uvx blanken "$1" >/dev/null 2>&1 || true
       ;;
     *.ts|*.tsx|*.js|*.jsx|*.mjs|*.cjs)
-      # Reason: with Biome, lint runs `biome check --write`, which also formats.
+      # With Biome, lint runs `biome check --write`, which also formats.
       has_biome && return 0
       [ -x node_modules/.bin/prettier ] && node_modules/.bin/prettier --write --log-level warn "$1"
       ;;
@@ -97,7 +97,7 @@ lint_file() {
         result=$(uvx "$COMPLEXIPY" --plain --failed --max-complexity-allowed "$MAX_COGNITIVE" \
                  "$1" 2>&1) || printf '%s\n' "$result"
       fi
-      # Reason: this pass checks the rules' own limits, so it needs the pinned ruff, not the project's.
+      # This pass checks the rules' own limits, so it needs the pinned ruff, not the project's.
       if uvx_ready "$RUFF"; then
         result=$(uvx "$RUFF" check --isolated --preview --select PLR1702,BLE001,S110 \
                  --config "lint.pylint.max-nested-blocks = $MAX_NESTING" "$1" 2>&1) || printf '%s\n' "$result"
@@ -141,7 +141,7 @@ check_python_types() {
     run "$mypy" "$@"
     return
   fi
-  # Reason: pyright with no config reports every project import as missing.
+  # pyright with no config reports every project import as missing.
   has_config pyrightconfig.json || grep -q '^\[tool\.pyright' pyproject.toml 2>/dev/null || return 0
   pyright=$(project_tool pyright)
   [ -n "$pyright" ] || return 0
@@ -160,11 +160,11 @@ check_files() {
     esac
   done
 
-  # Reason: a global mypy or pytest found on PATH runs on a stray script in a project of another language.
+  # A global mypy or pytest found on PATH runs on a stray script in a project of another language.
   if [ "${#py[@]}" -gt 0 ] && has_config pyproject.toml setup.py setup.cfg mypy.ini; then
     check_python_types "${py[@]}"
     pytest=$(project_tool pytest)
-    # Reason: pytest exits 5 when no test file exists, which is not a failure.
+    # pytest exits 5 when no test file exists, which is not a failure.
     if [ -n "$pytest" ] && [ -n "$(find tests/unit -name 'test_*.py' 2>/dev/null | head -1)" ]; then
       run "$pytest" -q -x tests/unit
     fi
@@ -174,7 +174,7 @@ check_files() {
     run node_modules/.bin/tsc --noEmit
   fi
   if [ "${#ts[@]}" -gt 0 ] && [ -x node_modules/.bin/vitest ]; then
-    # Reason: held-out tests must stay unseen, like the Python path that runs only tests/unit.
+    # Held-out tests must stay unseen, like the Python path that runs only tests/unit.
     run node_modules/.bin/vitest run --changed --passWithNoTests --exclude 'tests/holdout/**'
   fi
 

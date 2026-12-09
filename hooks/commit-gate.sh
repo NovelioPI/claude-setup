@@ -19,7 +19,7 @@ if ! command=$(printf '%s' "$input" | jq -r '.tool_input.command // empty' 2>/de
   exit 0
 fi
 
-# Reason: a prefix, a path, or a git option before `commit` must not skip the gate.
+# A prefix, a path, or a git option before `commit` must not skip the gate.
 GIT_COMMIT='^[[:space:]]*((sudo|env|rtk|command|exec|time)[[:space:]]+|[A-Za-z_][A-Za-z0-9_]*=[^[:space:]]*[[:space:]]+)*([^[:space:]]*/)?git([[:space:]]+(-[cC][[:space:]]*[^[:space:]]+|--[^[:space:]]+))*[[:space:]]+commit([[:space:]]|$)'
 printf '%s\n' "$command" | tr ';&|()`"'"'" '\n' | grep -Eq "$GIT_COMMIT" || exit 0
 
@@ -48,14 +48,14 @@ check_diff() {
   done
 }
 
-# Reason: a shell edit such as `sed -i` or `git rm` skips protect-signal.sh, so the diff is checked here.
+# A shell edit such as `sed -i` or `git rm` skips protect-signal.sh, so the diff is checked here.
 # The index is what a commit records; the working tree covers `commit -a`.
 base=HEAD
 git -C "$root" rev-parse --verify -q HEAD >/dev/null || base=$(git -C "$root" hash-object -t tree /dev/null)
 check_diff < <(git -C "$root" diff --cached --name-status -z --diff-filter=ACDMRT "$base" 2>/dev/null)
 check_diff < <(git -C "$root" diff --name-status -z --diff-filter=DMRT "$base" 2>/dev/null)
 
-# Reason: lint and limits run here once, not after each edit, so Claude does not refactor mid-task.
+# Lint and limits run here once, not after each edit, so Claude does not refactor mid-task.
 adapter=(bash "$(dirname "$0")/../scripts/quality.sh")
 project=$(project_adapter "$root") && adapter=("$project")
 problems=""
@@ -63,7 +63,7 @@ while IFS= read -r -d '' file; do
   [ -f "$root/$file" ] || continue
   is_ignored "$root" "$file" && continue
   out=$("${adapter[@]}" lint "$root/$file" 2>&1) || problems+="$file"$'\n'"$out"$'\n'
-# Reason: in `git add -A && git commit`, this hook runs before the add, so untracked files count too.
+# In `git add -A && git commit`, this hook runs before the add, so untracked files count too.
 done < <(git -C "$root" diff --relative --name-only -z --diff-filter=d "$base" 2>/dev/null
          git -C "$root" ls-files -z --others --exclude-standard 2>/dev/null)
 [ -n "$problems" ] &&

@@ -18,7 +18,7 @@ root=$(normalize "${CLAUDE_PROJECT_DIR:-$PWD}")
 case "$file" in /*) ;; *) file="$root/$file" ;; esac
 path=$(normalize "$file")
 
-# Reason: a write through a broken symlink lands in the protected tree, so it counts as existing.
+# A write through a broken symlink lands in the protected tree, so it counts as existing.
 matcher=is_protected_new
 [ -e "$path" ] || [ -L "$path" ] && matcher=is_protected
 
@@ -32,7 +32,7 @@ check() {
 }
 
 check "$root" "$path"
-# Reason: a symlink can point into the protected tree, so the resolved path is checked too.
+# A symlink can point into the protected tree, so the resolved path is checked too.
 real=$(realpath "$path" 2>/dev/null) && real_root=$(realpath "$root" 2>/dev/null) &&
   check "$real_root" "$real"
 exit 0

@@ -12,7 +12,7 @@ fi
 COMMAND=$(printf '%s' "$INPUT" | jq -r '.tool_input.command // empty')
 [ -z "$COMMAND" ] && exit 0
 
-# Reason: a prefix, a path, or a git option before the subcommand must not skip the guard.
+# A prefix, a path, or a git option before the subcommand must not skip the guard.
 GIT_PREFIX='((sudo|env|rtk|command|exec|time)[[:space:]]+|[A-Za-z_][A-Za-z0-9_]*=[^[:space:]]*[[:space:]]+)*([^[:space:]]*/)?git([[:space:]]+(-[cC][[:space:]]*[^[:space:]]+|--[^[:space:]]+))*[[:space:]]+'
 
 DANGEROUS_PATTERNS=(
@@ -21,7 +21,7 @@ DANGEROUS_PATTERNS=(
   'branch[[:space:]].*-D'
   'checkout[[:space:]]+\.([[:space:]]|$)'
   'restore[[:space:]]+\.([[:space:]]|$)'
-  # Reason: --force-with-lease refuses to overwrite unseen commits, so only plain force is blocked.
+  # --force-with-lease refuses to overwrite unseen commits, so only plain force is blocked.
   'push[[:space:]](.*[[:space:]])?(--force([[:space:]]|$)|-[^-[:space:]]*f|\+[^[:space:]])'
 )
 

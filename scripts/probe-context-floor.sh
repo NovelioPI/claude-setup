@@ -15,7 +15,7 @@ MARKER="ZZFLOOR-$$-CANARY"
 say()  { printf '  %-12s %s\n' "$1" "$2"; }
 fail() { say "$1" "FAILED  $2"; FAILS=$((FAILS + 1)); }
 
-# Reason: macOS ships no `timeout`; coreutils installs it as `gtimeout`.
+# macOS ships no `timeout`; coreutils installs it as `gtimeout`.
 if   command -v timeout  >/dev/null 2>&1; then LIMIT="timeout"
 elif command -v gtimeout >/dev/null 2>&1; then LIMIT="gtimeout"
 else LIMIT=""
@@ -55,7 +55,7 @@ esac
 rm -f "$CANARY"
 
 printf 'def add(a, b):\n    return a + b\n' > "$TMP/sample.py"
-# Reason: -p has no user, so without this the agent may ask a question and never edit.
+# -p has no user, so without this the agent may ask a question and never edit.
 ans=$(cd "$TMP" && run 240 claude -p \
   "Edit sample.py so add() rejects an argument that is not a number. Then output one final line, exactly: READ=<basename of the language guide you opened>, or READ=NONE if you opened none." \
   --append-system-prompt "This is an automated, non-interactive check. No user is present to answer questions. Carry out the prompt." \

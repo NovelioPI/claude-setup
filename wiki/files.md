@@ -25,7 +25,7 @@ What each file in this repo does, how it loads, and which skills are tracked.
 | `hooks/commit-gate.sh` | `PreToolUse` guard: blocks a commit that changes, deletes, or renames protected files, or whose changed files fail lint or limits, then runs the stop gate |
 | `hooks/protected-paths.sh` | Shared path check for the two guards above, and the gates' ignore list |
 | `hooks/explorer-readonly.sh` | `PreToolUse` guard for the `explorer` and `researcher` agents: allows read-only Bash commands |
-| `hooks/stop-gate.sh` | `Stop` check: runs the adapter's `check` on changed files, except `.claude/skills/` and paths in `.claude/quality-ignore`; also blocks a new suppression comment without `Reason:` on its line; blocks a turn once, and a commit every time; skips when nothing changed since its last run, but a commit only after a pass |
+| `hooks/stop-gate.sh` | `Stop` check: runs the adapter's `check` on changed files, except `.claude/skills/` and paths in `.claude/quality-ignore`; blocks a turn once, and a commit every time; skips when nothing changed since its last run, but a commit only after a pass |
 | `hooks/notify.sh` | Notification hook: Linux notification, Windows toast, or a bell |
 | `skills/feature/` | `/feature`, only when typed: writes `docs/features/<NNN>-<slug>/` intent, spec, and plan from templates; stops for approval and commits after each file; then builds and verifies. Local by default; `--board` tracks it on a GitHub Project. Its verification rules are adapted from pstack principles (MIT) |
 | `skills/attribution/SKILL.md` | `/attribution on` or `off`: sets `attribution` in `settings.json` |

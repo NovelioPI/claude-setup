@@ -23,12 +23,12 @@ normalize() {
 # A missing list gives no patterns.
 protected_patterns() {
   local list="$1/.claude/protected-paths" pattern
-  # Reason: the project adapter decides what the gates check, so it is always protected.
+  # The project adapter decides what the gates check, so it is always protected.
   echo .claude/quality.sh
   echo .claude/quality-ignore
   [ -f "$list" ] || return 0
   while IFS= read -r pattern || [ -n "$pattern" ]; do
-    # Reason: a list saved on Windows ends each line with \r, which no path matches.
+    # A list saved on Windows ends each line with \r, which no path matches.
     pattern=${pattern%$'\r'}
     case "$pattern" in '' | '#'*) continue ;; esac
     printf '%s\n' "$pattern"
@@ -46,8 +46,8 @@ is_protected() {
 }
 
 # Prints the adapter of project $1 when it is executable and its content equals HEAD.
-# Reason: a shell write skips protect-signal.sh, so an untracked or edited adapter is not trusted.
-# Reason: `git diff` skips assume-unchanged files, so the content hashes are compared.
+# A shell write skips protect-signal.sh, so an untracked or edited adapter is not trusted.
+# `git diff` skips assume-unchanged files, so the content hashes are compared.
 project_adapter() {
   local committed current
   [ -x "$1/.claude/quality.sh" ] || return 1
@@ -58,7 +58,7 @@ project_adapter() {
 }
 
 # Succeeds when new path $2 equals a pattern with no wildcard.
-# Reason: `tests/*` must still allow new tests, but a named file such as
+# `tests/*` must still allow new tests, but a named file such as
 # tests/conftest.py can disable every test if Claude creates it.
 is_protected_new() {
   local pattern
@@ -70,7 +70,7 @@ is_protected_new() {
 }
 
 # Succeeds when path $2, relative to project root $1, matches the gates' ignore list.
-# Reason: a skill script has its own language and tools, so the project's checks fail on it.
+# A skill script has its own language and tools, so the project's checks fail on it.
 is_ignored() {
   local list="$1/.claude/quality-ignore" pattern
   case "$2" in .claude/skills/*) return 0 ;; esac

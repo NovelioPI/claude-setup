@@ -57,7 +57,7 @@ class State:
 
     @property
     def url(self) -> str:
-        # Reason: "localhost" may try ::1 first, where another local user could listen on this port.
+        # "localhost" may try ::1 first, where another local user could listen on this port.
         return f"http://127.0.0.1:{self.port}/?t={self.token}"
 
 
@@ -104,7 +104,7 @@ def write_state(path: Path, state: State) -> None:
 
 
 def remove_state(path: Path, pid: int) -> None:
-    # Reason: a newer server may have replaced the file, and its state must stay.
+    # A newer server may have replaced the file, and its state must stay.
     state = read_state(path)
     if state is not None and state.pid == pid:
         path.unlink(missing_ok=True)
@@ -186,7 +186,7 @@ class DashboardServer(ThreadingHTTPServer):
         return self.server_address[1]
 
     def stop_soon(self) -> None:
-        # Reason: shutdown() blocks until serve_forever returns, so it cannot run on a request thread.
+        # shutdown() blocks until serve_forever returns, so it cannot run on a request thread.
         threading.Thread(target=self.shutdown, daemon=True).start()
 
 
@@ -194,7 +194,7 @@ class Handler(BaseHTTPRequestHandler):
     server: DashboardServer
 
     def log_message(self, format: str, *args: object) -> None:
-        # Reason: the request line holds the token, so it must never reach a log.
+        # The request line holds the token, so it must never reach a log.
         return
 
     def do_GET(self) -> None:
@@ -391,7 +391,7 @@ def stop(config: Config) -> None:
     try:
         call(state, "POST", "/api/stop")
     except OSError:
-        # Risk: if the PID was reused, then a blind kill would hit an unrelated process.
+        # If the PID was reused, then a blind kill would hit an unrelated process.
         if is_dashboard_process(state.pid):
             os.kill(state.pid, signal.SIGTERM)
     deadline = time.monotonic() + STOP_WAIT_SECONDS

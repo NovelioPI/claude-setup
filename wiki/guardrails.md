@@ -22,7 +22,7 @@ An executable `.claude/quality.sh` in a project replaces `scripts/quality.sh` fo
 
 ## Ignored paths
 
-The lint, check, and suppression gates skip `.claude/skills/` and each glob in `.claude/quality-ignore`, one per line. A skill script often uses another language, so the project's tools fail on it. Python checks also run only with `pyproject.toml`, `setup.py`, `setup.cfg`, or `mypy.ini`, and Dart checks only with `pubspec.yaml`. Both guards protect the ignore list, so only you can edit it.
+The lint and check gates skip `.claude/skills/` and each glob in `.claude/quality-ignore`, one per line. A skill script often uses another language, so the project's tools fail on it. Python checks also run only with `pyproject.toml`, `setup.py`, `setup.cfg`, or `mypy.ini`, and Dart checks only with `pubspec.yaml`. Both guards protect the ignore list, so only you can edit it.
 
 ## Known gaps
 
