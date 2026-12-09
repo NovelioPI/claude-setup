@@ -25,7 +25,6 @@ Most of this works in pieces. Copy one file and ignore the rest. MIT licensed, s
 | Piece | Standalone | Needs |
 |---|---|---|
 | `rules/plain-words.md` | yes | nothing |
-| `rules/code-quality.md` and its language guides | yes | nothing |
 | `output-styles/no-slop.md` | yes | one key in `settings.json` |
 | `hooks/block-dangerous-git.sh` | yes | `jq` |
 
