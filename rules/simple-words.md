@@ -5,7 +5,7 @@ These rules cover commit messages, code comments, and docs.
 - Do not use a figure of speech, because a reader who does not know the idiom, or a translation tool, reads it literally and gets it wrong. Write the plain words from the first table.
 - Use the short word from the second table, because it means the same and reads faster, also for a non-native reader.
 - Exception for both tables: keep a word that is part of a specific term, such as a name in code, a tool, or a field's term: `magic number`, `robust regression`, `git verify-commit`. Keep it because the reader knows it by that name; a replacement would confuse them.
-- When the user names a word, add a row to `rules/simple_words.local.md`, because the user knows which words cause trouble. That file is gitignored, so a new word does not change the repo.
+- When the user names a word, add a row to `rules/simple-words.local.md`, because the user knows which words cause trouble. That file is gitignored, so a new word does not change the repo.
 
 ### Figure of speech to plain words
 
