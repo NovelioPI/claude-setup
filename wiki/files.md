@@ -8,13 +8,13 @@ What each file in this repo does, how it loads, and which skills are tracked.
 |---|---|
 | `settings.json` | Model, effort, output style, permission rules, hooks, status line |
 | `CLAUDE.md` | How Claude works in every project: generalization, execution, compaction. Chat shape lives in the output style |
-| `rules/code-quality.md` | Coding, comment, typing, test, and file-layout rules |
-| `rules/plain-words.md` | Word replacements for chat text and commit messages |
-| `rules/commit-style.md` | Commit subject, body, word, and trailer rules |
-| `rules/doc-style.md` | Style for a document a human reads |
-| `guides/code-quality-python.md` | Python form of those rules |
-| `guides/code-quality-typescript.md` | TypeScript and JavaScript form |
-| `guides/code-quality-dart.md` | Dart form, with Flutter rules |
+| `rules/simple-words.md` | Plain words for commit messages, code comments, and docs |
+| `rules/simple-words.local.md` | Words the user named on this device; gitignored |
+| `rules/commits-conventions.md` | Commit subject, body, and trailer rules |
+| `rules/naming-conventions.md` | Names in code and file names |
+| `rules/comments-conventions.md` | When and how to write a code comment |
+| `rules/python-conventions.md` | Python and notebook shape and layout |
+| `rules/docs-conventions.md` | Style for a document a person reads |
 | `output-styles/no-slop.md` | Active chat output style: answer first, give judgment not a survey, leave room to reply; based on noslopgrenade.com |
 | `output-styles/plain-style.md` | Earlier output style, not active: answer first, tables only to compare, simple English |
 | `output-styles/i-have-adhd.md` | Output style, not active: result or decision first, numbered steps, state restated each turn; based on ayghri/i-have-adhd (MIT) |
@@ -41,9 +41,9 @@ What each file in this repo does, how it loads, and which skills are tracked.
 | `wiki/` | These detail pages; `README.md` links to each one |
 | `LICENSE` | MIT |
 
-## How rules and guides load
+## How rules load
 
-Claude Code auto-loads every file under `rules/` with no import line needed. `plain-words.md` and `commit-style.md` load in every session. `code-quality.md` and `doc-style.md` have `paths:` frontmatter, so each loads only when Claude reads or edits a matching code or Markdown file. A Bash heredoc write does not trigger them. `guides/` is never auto-loaded: a pointer in `rules/code-quality.md` sends the agent there on its first edit in that language.
+Claude Code auto-loads every file under `rules/` with no import line needed. `simple-words.md`, `simple-words.local.md`, `commits-conventions.md`, and `naming-conventions.md` load in every session. `comments-conventions.md`, `python-conventions.md`, and `docs-conventions.md` have `paths:` frontmatter. Each loads only when Claude reads or edits a matching code, Python, or Markdown file. A Bash heredoc write does not trigger them.
 
 An output style file does nothing on its own. `settings.json` activates one with `"outputStyle": "no-slop"`.
 
