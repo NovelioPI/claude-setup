@@ -7,7 +7,7 @@ What each file in this repo does, how it loads, and which skills are tracked.
 | Path | Purpose |
 |---|---|
 | `settings.json` | Model, effort, output style, permission rules, hooks, status line |
-| `CLAUDE.md` | How Claude works in every project: generalization, execution, compaction. Chat shape lives in the output style |
+| `CLAUDE.md` | How Claude works in every project: human approval, clear writing, generalization, execution, compaction. Chat shape lives in the output style |
 | `rules/simple-words.md` | Plain words for commit messages, code comments, and docs |
 | `rules/simple-words.local.md` | Words the user named on this device; gitignored |
 | `rules/commits-conventions.md` | Commit subject, body, and trailer rules |
