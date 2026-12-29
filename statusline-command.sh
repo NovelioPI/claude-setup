@@ -1,5 +1,5 @@
 #!/bin/bash
-# Claude Code status line: model, context window usage, and rate-limit usage
+# Claude Code status line: model, account email, context window usage, and rate-limit usage
 # (5-hour session limit and 7-day weekly limit) shown as progress bars.
 
 input=$(cat)
@@ -14,6 +14,8 @@ five_pct=$(printf '%s' "$input" | jq -r '.rate_limits.five_hour.used_percentage 
 week_pct=$(printf '%s' "$input" | jq -r '.rate_limits.seven_day.used_percentage // empty')
 five_reset=$(printf '%s' "$input" | jq -r '.rate_limits.five_hour.resets_at // empty')
 week_reset=$(printf '%s' "$input" | jq -r '.rate_limits.seven_day.resets_at // empty')
+# The status line input has no account field, so read the email from the login data.
+account_email=$(jq -r '.oauthAccount.emailAddress // empty' "$HOME/.claude.json" 2>/dev/null)
 caching_observed=$(printf '%s' "$input" | jq -r '.prompt_cache.caching_observed // empty')
 cache_expires_at=$(printf '%s' "$input" | jq -r '.prompt_cache.expires_at // empty')
 
@@ -166,6 +168,11 @@ if [ -n "$cache_indicator" ]; then
 fi
 if [ -n "$compact_hint" ]; then
   header="${header}  ${compact_hint}"
+fi
+
+# The email goes on its own line under the model name.
+if [ -n "$account_email" ]; then
+  header="${header}\n${DIM}${account_email}${RESET}"
 fi
 
 printf "%b\n\xe2\x80\x8b\n%b" "$header" "$lines"

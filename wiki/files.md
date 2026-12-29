@@ -34,7 +34,7 @@ What each file in this repo does, how it loads, and which skills are tracked.
 | `agents/verifier.md` | Fresh-context Sonnet subagent that checks claims a test cannot prove with `verify-this`, a fixed tool list with no edit tools |
 | `agents/explorer.md` | Read-only subagent that searches the code and returns a report of 400 words or less |
 | `agents/researcher.md` | Read-only subagent for web and doc research; a short tool list keeps its start context small |
-| `statusline-command.sh` | Status line: model, effort, cache, usage bars, and a `/compact` hint |
+| `statusline-command.sh` | Status line: model, account email, effort, cache, usage bars, and a `/compact` hint |
 | `scripts/install.sh` | Set up a new device; safe to re-run |
 | `scripts/test-explorer-readonly.sh` | Regression test for `hooks/explorer-readonly.sh`: pipes inside quotes, and commands it must block |
 | `scripts/test-memory-dashboard.sh` | Regression test for the memory dashboard server: token and host checks, path safety, stale saves, index cleanup, reuse, and idle stop |
